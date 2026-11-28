@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSA Kids — Aventura Musical</title>
+<meta name="description" content="Uma aventura musical infantil para aprender brincando, com telas ilustradas, bichinhos e professora que fala." />
+<meta name="theme-color" content="#bde8ff" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./assets/experience.css" />
+
+<style>
+:root{--bg:#d9f0ff;--bg2:#fff4c2;--card:#fff;--ink:#2b2552;--muted:#5d5890;--grape:#6c4ee0;--sun:#ffd23f;--coral:#ff6b6b;--mint:#2ec4a0;--line:#bfe3fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1840;--bg2:#2a2458;--card:#2c2a5e;--ink:#f6f3ff;--muted:#c3bff0;--line:#413d86}}
+:root[data-theme="dark"]{--bg:#1a1840;--bg2:#2a2458;--card:#2c2a5e;--ink:#f6f3ff;--muted:#c3bff0;--line:#413d86}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{font-family:"Baloo 2","Trebuchet MS","Comic Sans MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg),var(--bg2)) fixed;font-size:20px;line-height:1.25;-webkit-tap-highlight-color:transparent;user-select:none}
+#app{max-width:680px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:2rem;font-weight:800;margin:0;line-height:1.05}
+h2{font-size:1.6rem;font-weight:800;margin:0}
+p{margin:8px 0}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible,.inp:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px}
+.pill,.back{background:var(--card);border-radius:999px;padding:6px 16px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.mascot{display:flex;align-items:center;gap:14px;margin:14px 0}
+.mc{position:relative;flex:none;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.15);animation:bob 2.4s ease-in-out infinite}
+.mc .hat{position:absolute;top:-34%;left:50%;transform:translateX(-50%) rotate(-8deg)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.bubble{background:var(--card);border-radius:22px 22px 22px 6px;padding:12px 16px;box-shadow:0 4px 0 var(--line);flex:1}
+.path{display:grid;gap:16px;margin-top:10px}
+.lesson{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border-radius:28px;padding:12px 16px;box-shadow:0 6px 0 var(--line)}
+.lesson:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.lesson .ico{font-size:40px;width:68px;height:68px;display:grid;place-items:center;border-radius:22px;flex:none}
+.lesson small{display:block;color:var(--muted);font-weight:500;font-size:.8em}
+.lesson b{font-size:1.15em}
+.lesson .st{margin-left:auto;font-size:1.2rem;white-space:nowrap}
+.lesson.lock{opacity:.55;cursor:default}
+.pair,.co{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:16px 0}
+.co{grid-template-columns:repeat(3,1fr);gap:10px}
+.many{grid-template-columns:repeat(4,1fr);gap:10px}
+.animal{background:var(--card);border-radius:28px;padding:14px 6px 12px;text-align:center;box-shadow:0 6px 0 var(--line)}
+.animal:active{transform:translateY(4px)}
+.animal .em{font-size:68px;line-height:1.1;display:block}
+.many .em{font-size:44px}
+.animal .tag{display:inline-block;margin-top:4px;padding:1px 14px;border-radius:999px;font-weight:800;color:#fff;background:var(--grape);font-size:.95em}
+.animal .nm{display:block;color:var(--muted);font-size:.85em}
+.animal .mc{margin:0 auto 6px;animation:none}
+.animal.sel{outline:6px solid var(--sun)}
+.bounce{animation:pop .5s}
+@keyframes pop{30%{transform:scale(1.14) rotate(-3deg)}60%{transform:scale(.97) rotate(2deg)}}
+.big{display:block;width:100%;padding:14px;border-radius:999px;font-weight:800;font-size:1.25rem;color:#fff;background:var(--grape);box-shadow:0 6px 0 #4a31b0;margin-top:12px}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #4a31b0}
+.big.sun{background:var(--sun);color:#2b2552;box-shadow:0 6px 0 #e0ae12}
+.inp{width:100%;font:inherit;font-size:1.6rem;font-weight:700;text-align:center;padding:12px;border-radius:22px;border:4px solid var(--line);background:var(--card);color:var(--ink)}
+.dots{display:flex;justify-content:center;gap:10px;margin:6px 0 2px}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--sun)}.dots i.ok{background:var(--mint)}
+.listen{width:120px;height:120px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font-size:54px;background:var(--coral);box-shadow:0 8px 0 #d94a4a}
+.listen:active{transform:translateY(5px);box-shadow:0 3px 0 #d94a4a}
+.listen.play{animation:pulse .6s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.center{text-align:center}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.right{outline:6px solid var(--mint)}
+.stars-big{font-size:3rem;letter-spacing:6px;margin:8px 0}
+.dance{animation:dance .7s infinite}
+@keyframes dance{25%{transform:translateY(-14px) rotate(-8deg)}75%{transform:translateY(-14px) rotate(8deg)}}
+.conf{position:fixed;top:-40px;font-size:34px;pointer-events:none;animation:fall 1.8s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.link{background:none;color:var(--muted);text-decoration:underline;font-size:.7em;margin:24px auto 0;display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:420px){body{font-size:18px}.animal .em{font-size:56px}.many .em{font-size:36px}}
+.em svg{width:1em;height:1em;display:block;margin:auto}
+.mc>svg{width:90%;height:90%}.mc .hat{top:-30%}.mc .hat svg{display:block;width:100%;height:auto}
+.av{border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.15);flex:none;background:var(--card);display:block}
+.ph{position:relative;display:inline-block}.ph .bd{position:absolute;right:-10px;bottom:-8px}.ph .mc{animation:none;border:3px solid #fff}.animal .ph{margin:0 auto 6px}
+.pv{width:110px;height:110px;border-radius:50%;margin:6px auto 10px;display:grid;place-items:center;font-size:48px;background:var(--card);border:4px dashed var(--line);overflow:hidden}.pv img{width:100%;height:100%;object-fit:cover}
+.two{display:flex;gap:10px}.pb{flex:1;padding:10px;border-radius:999px;background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:800;text-align:center;cursor:pointer}.pb:active{transform:translateY(3px)}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;padding:10px;border-radius:999px;font-weight:800;background:var(--card);box-shadow:0 4px 0 var(--line)}.tabs .on{background:var(--grape);color:#fff;box-shadow:0 4px 0 #4a31b0}
+.rg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rc{background:var(--card);border-radius:22px;padding:8px;box-shadow:0 5px 0 var(--line);text-align:left}.rc img{width:100%;border-radius:12px;display:block}.rc b{display:block;margin-top:4px}.rc small{color:var(--muted);font-size:.75em;line-height:1.1;display:block}
+.vw{overflow:auto;border-radius:16px;background:#fff;max-height:68vh;-webkit-overflow-scrolling:touch;box-shadow:0 4px 0 var(--line)}.vw img{display:block;width:100%}.vw.z img{width:260%;max-width:none}
+
+/* Experiência inicial MSA Kids — telas ilustradas originais como referência visual */
+.sr-only{position:absolute!important;left:0;top:0;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:nowrap;font-size:1px;line-height:1px;opacity:0;pointer-events:none}
+:root[data-theme="light"]{--bg:#d9f0ff;--bg2:#fff4c2;--card:#fffaf5;--ink:#35105d;--muted:#684177;--line:#cfb2ed}
+html,body{min-height:100%;background:radial-gradient(ellipse at 50% 44%,#fffaf3 0,#effaff 54%,#c5eaff 100%) fixed}
+body{user-select:none;overflow-x:hidden}
+#app{max-width:none;width:100%;min-height:100dvh;margin:0;padding:0;display:grid;place-items:center;overflow:hidden}
+.msa-stage{position:relative;width:min(100vw,700px,calc(94dvh * .75));flex:none;line-height:0;isolation:isolate;filter:drop-shadow(0 18px 34px rgba(56,25,89,.18));border-radius:clamp(12px,2.2vw,26px);overflow:hidden;touch-action:manipulation}
+.msa-stage>img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.hit{position:absolute;z-index:2;display:block;padding:0;margin:0;border:0;background:transparent;color:transparent;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hit:focus-visible{outline:4px solid #4d1784;outline-offset:2px;border-radius:24px;box-shadow:0 0 0 4px #fff}
+.name-input{position:absolute;z-index:3;left:15.3%;top:33.0%;width:69.8%;height:5.5%;border:clamp(2px,.44vw,4px) solid #bb78eb;border-radius:999px;background:rgba(255,255,255,.985);box-shadow:inset 0 2px 5px rgba(71,24,106,.12),0 4px 7px rgba(95,42,131,.18);color:#4f1484;text-align:center;font:800 clamp(17px,4.25vw,30px)/1.1 "Trebuchet MS",system-ui,sans-serif;outline:none;padding:0 12px;user-select:text}
+.name-input::placeholder{color:#bb82e6;opacity:1}
+.name-input:focus{border-color:#8537d1;box-shadow:0 0 0 4px rgba(170,106,226,.27),inset 0 2px 5px rgba(71,24,106,.1)}
+.photo-preview{position:absolute;z-index:3;left:16.8%;top:42.45%;width:19.2%;height:13.2%;border-radius:50%;background-size:cover;background-position:center;border:clamp(3px,.55vw,5px) solid white;box-shadow:0 3px 9px rgba(67,23,85,.24);display:none}
+.photo-preview.ready{display:block}
+.hit.pet{border-radius:29%;transition:transform .16s ease,box-shadow .16s ease}
+.hit.pet:active{transform:scale(.97)}
+.hit.pet.selected{box-shadow:inset 0 0 0 5px #fff, inset 0 0 0 10px #a438d2,0 0 0 4px #ffcf32}
+.hit.pet.selected:after{content:"✓";position:absolute;top:4%;right:5%;width:22%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#8a31c7;color:#fff;font:bold clamp(15px,4vw,24px)/1 system-ui;box-shadow:0 2px 6px #4f1965}
+.voice-indicator{position:absolute;z-index:4;inset:auto 4% 1.2% auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Aparência de brinquedo com volume nas etapas interativas já existentes */
+.lesson,.animal,.big,.pill,.back,.bubble,.listen,.pb,.tabs button{border:1px solid rgba(255,255,255,.9);background-image:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.12) 54%,rgba(82,44,134,.06));box-shadow:0 6px 0 var(--line),0 10px 18px rgba(49,26,87,.12),inset 0 2px 0 rgba(255,255,255,.92)}
+.lesson:active,.animal:active,.big:active,.listen:active,.pb:active{filter:brightness(.98)}
+.animal.sel{outline-color:#ffc928}
+@media(max-width:420px){.msa-stage{width:min(100vw,calc(94dvh * .75));border-radius:0}.name-input{font-size:clamp(16px,4.4vw,22px)}}
+@media(prefers-reduced-motion:reduce){.hit.pet{transition:none}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var CO=[{k:"cat",n:"Mimi",c:"#ffd9e8"},{k:"dog",n:"Totó",c:"#ffe8c2"},{k:"uni",n:"Estrela",c:"#e8dcff"},{k:"panda",n:"Bambu",c:"#d8f3e4"},{k:"rex",n:"Rex",c:"#d4f0b8"},{k:"bunny",n:"Nuvem",c:"#cfe9ff"}];
+function seq(fs,step,d,g){return fs.map(function(f,i){return{f:f,at:i*step,d:d,g:g,w:"triangle",dec:1}})}
+function org(f){return[{f:f,d:1,g:.12},{f:f*2,d:1,g:.08},{f:f*3,d:1,g:.05},{f:f*4,d:1,g:.03}]}
+var NT=[["DÓ","🔴",262],["RÉ","🟠",294],["MI","🟡",330],["FÁ","🟢",349],["SOL","🔵",392],["LÁ","🟣",440],["SI","🟤",494]];
+var LS=[
+{t:"Agudo e grave",e:"🎵",c:"#e5dcff",q:"Quem fez esse som?",
+ intro:"Olha só, #! O som pode ser agudo, fininho como o passarinho, ou grave, grosso como o elefante. Toque nos bichinhos e escute!",
+ items:[{n:"Passarinho",k:"bird",e:"🐦",tag:"AGUDO",v:"Passarinho: som agudo",s:{f:1175,d:.35,g:.22}},{n:"Elefante",k:"ele",e:"🐘",tag:"GRAVE",v:"Elefante: som grave",s:{f:110,d:.7,g:.35,w:"triangle"}}]},
+{t:"Forte e fraco",e:"📢",c:"#ffe0e0",q:"Quem fez esse som?",
+ intro:"#, o som também pode ser fraquinho, como o da formiguinha, ou forte, como o trovão. Toque e escute a diferença!",
+ items:[{n:"Formiguinha",k:"ant",e:"🐜",tag:"FRACO",v:"Formiguinha: som fraco",s:{f:440,d:.6,g:.035}},{n:"Trovão",k:"cloud",e:"⛈️",tag:"FORTE",v:"Trovão: som forte",s:{f:165,d:.7,g:.22,w:"sawtooth",lp:900}}]},
+{t:"Longo e curto",e:"⏱️",c:"#d8f7ee",q:"Quem fez esse som?",
+ intro:"Alguns sons duram bastante, como a cobra comprida. Outros acabam rapidinho, como o sapinho. Toque e escute, #!",
+ items:[{n:"Cobra",k:"snk",e:"🐍",tag:"LONGO",v:"Cobra: som longo",s:{f:330,d:2,g:.22}},{n:"Sapinho",k:"frg",e:"🐸",tag:"CURTO",v:"Sapinho: som curto",s:{f:330,d:.13,g:.28,w:"triangle"}}]},
+{t:"Instrumentos",e:"🎻",c:"#ffe9c7",q:"Qual instrumento tocou?",
+ intro:"Cada instrumento tem uma voz só dele. Isso se chama timbre! Eles moram em quatro famílias. Escute todos, #!",
+ items:[{n:"Violino",e:"🎻",tag:"CORDAS",v:"Violino, da família das cordas",s:{f:392,d:1.1,g:.16,w:"sawtooth",lp:1800,vib:.012,a:.15}},{n:"Saxofone",e:"🎷",tag:"MADEIRAS",v:"Saxofone, da família das madeiras",s:{f:262,d:1,g:.3,w:"triangle",lp:1500,vib:.006,a:.06}},{n:"Trompete",e:"🎺",tag:"METAIS",v:"Trompete, da família dos metais",s:{f:392,d:.9,g:.14,w:"sawtooth",lp:3200,a:.03}},{n:"Órgão",e:"🎹",tag:"TECLADOS",v:"Órgão, da família dos teclados",s:org(262)}]},
+{t:"Melodia, harmonia e ritmo",e:"🎼",c:"#ffd9ec",q:"Que som é esse?",
+ intro:"A música tem três ingredientes, #! Melodia são sons um depois do outro. Harmonia são sons juntos. Ritmo são as batidas no tempo.",
+ items:[{n:"Melodia",e:"🚶",tag:"UM DEPOIS DO OUTRO",v:"Melodia: sons um depois do outro",s:seq([262,294,330,262,262,294,330,262],.32,.3,.25)},{n:"Harmonia",e:"🤝",tag:"JUNTOS",v:"Harmonia: sons juntos",s:[262,330,392].map(function(f){return{f:f,d:1.3,g:.13,w:"triangle"}})},{n:"Ritmo",e:"🥁",tag:"BATIDAS",v:"Ritmo: as batidas no tempo",s:[0,.4,.6,1,1.4,1.6,2].map(function(t){return{f:140,at:t,d:.18,g:.5,dec:1}})}]},
+{t:"As 7 notas",e:"🌈",c:"#d9f2ff",q:"Qual nota é essa?",many:1,
+ intro:"São sete notas musicais: dó, ré, mi, fá, sol, lá e si. Cada uma tem uma cor. Toque nas bolinhas, #!",
+ items:NT.map(function(n){return{n:"",e:n[1],tag:n[0],v:n[0].charAt(0)+n[0].slice(1).toLowerCase(),s:{f:n[2],d:.8,g:.3,w:"triangle",dec:1}}})}
+];
+var R=["./assets/resumo-01.jpg","./assets/resumo-02.jpg","./assets/resumo-03.jpg","./assets/resumo-04.jpg","./assets/resumo-05.jpg","./assets/resumo-06.jpg","./assets/resumo-07.jpg","./assets/resumo-08.jpg","./assets/resumo-09.jpg","./assets/resumo-10.jpg","./assets/resumo-11.jpg","./assets/resumo-12.jpg","./assets/resumo-13.jpg","./assets/resumo-14.jpg","./assets/resumo-15.jpg","./assets/resumo-16.jpg"],T=["./assets/miniatura-01.jpg","./assets/miniatura-02.jpg","./assets/miniatura-03.jpg","./assets/miniatura-04.jpg","./assets/miniatura-05.jpg","./assets/miniatura-06.jpg","./assets/miniatura-07.jpg","./assets/miniatura-08.jpg","./assets/miniatura-09.jpg","./assets/miniatura-10.jpg","./assets/miniatura-11.jpg","./assets/miniatura-12.jpg","./assets/miniatura-13.jpg","./assets/miniatura-14.jpg","./assets/miniatura-15.jpg","./assets/miniatura-16.jpg"];
+var D={
+cat:["#ffb86b",'<path d="M14 44L18 8L46 26ZM86 44L82 8L54 26Z" fill="#ffb86b" stroke="rgba(0,0,0,.14)" stroke-width="2"/><path d="M21 36L22 19L36 28ZM79 36L78 19L64 28Z" fill="#ff8fab"/>','<path d="M47 61h6l-3 4z" fill="#ff6b8a"/><path d="M6 60l20 3M6 70l20-3M94 60L74 63M94 70L74 67" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/><path d="M50 22v8M40 24l2 7M60 24l-2 7" stroke="#e08a2e" stroke-width="3" stroke-linecap="round"/>'],
+dog:["#e0a96d",'<ellipse cx="13" cy="50" rx="12" ry="25" fill="#8a5a2b" transform="rotate(12 13 50)"/><ellipse cx="87" cy="50" rx="12" ry="25" fill="#8a5a2b" transform="rotate(-12 87 50)"/>','<ellipse cx="50" cy="68" rx="18" ry="13" fill="#fff0d9"/><ellipse cx="50" cy="61" rx="7" ry="5" fill="#3a2a22"/><path d="M50 66v3" stroke="#3a2a22" stroke-width="2"/>'],
+uni:["#fff",'<path d="M50 0L42 26h16z" fill="#ffd23f" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><path d="M18 44L14 20L38 30ZM82 44L86 20L62 30Z" fill="#fff" stroke="rgba(0,0,0,.14)" stroke-width="2"/><circle cx="14" cy="52" r="11" fill="#ff8fab"/><circle cx="11" cy="68" r="10" fill="#b18cff"/><circle cx="18" cy="83" r="9" fill="#6ec6ff"/>','<ellipse cx="50" cy="68" rx="14" ry="9" fill="#ffe3ee"/><circle cx="45" cy="66" r="1.8" fill="#d97a9c"/><circle cx="55" cy="66" r="1.8" fill="#d97a9c"/>'],
+panda:["#fff",'<circle cx="20" cy="26" r="13" fill="#2b2552"/><circle cx="80" cy="26" r="13" fill="#2b2552"/>','<ellipse cx="35" cy="54" rx="11" ry="13" fill="#2b2552" transform="rotate(20 35 54)"/><ellipse cx="65" cy="54" rx="11" ry="13" fill="#2b2552" transform="rotate(-20 65 54)"/><ellipse cx="50" cy="64" rx="6" ry="4.5" fill="#2b2552"/>'],
+rex:["#7ed07a",'<path d="M28 24l6-14 8 12zM44 18l6-16 8 16zM60 22l8-12 6 14z" fill="#4fb04f"/>','<ellipse cx="50" cy="66" rx="16" ry="11" fill="#a6e6a0"/><circle cx="44" cy="62" r="2" fill="#2d7a2d"/><circle cx="56" cy="62" r="2" fill="#2d7a2d"/><path d="M30 76l4 6 4-6M62 76l4 6 4-6" fill="#fff"/>',"m"],
+bunny:["#fff",'<ellipse cx="33" cy="24" rx="11" ry="24" fill="#fff" stroke="rgba(0,0,0,.14)" stroke-width="2"/><ellipse cx="67" cy="24" rx="11" ry="24" fill="#fff" stroke="rgba(0,0,0,.14)" stroke-width="2"/><ellipse cx="33" cy="26" rx="5" ry="16" fill="#ffb3c7"/><ellipse cx="67" cy="26" rx="5" ry="16" fill="#ffb3c7"/>','<path d="M46 62h8l-4 5z" fill="#ff8fab"/><path d="M50 67v3" stroke="#2b2552" stroke-width="2"/>'],
+bird:["#ffd23f",'<path d="M42 24Q44 4 52 10Q56 2 60 24Z" fill="#ffb800"/><ellipse cx="10" cy="62" rx="9" ry="16" fill="#ffb800" transform="rotate(-15 10 62)"/><ellipse cx="90" cy="62" rx="9" ry="16" fill="#ffb800" transform="rotate(15 90 62)"/>','<path d="M40 62Q50 58 60 62L50 78Z" fill="#ff8a1f"/>',"m"],
+ele:["#aab6d9",'<circle cx="12" cy="52" r="21" fill="#8e9bc4"/><circle cx="88" cy="52" r="21" fill="#8e9bc4"/><circle cx="12" cy="52" r="12" fill="#ffc2d4"/><circle cx="88" cy="52" r="12" fill="#ffc2d4"/>','<path d="M50 62V84Q50 94 60 92Q66 90 64 82" fill="none" stroke="#aab6d9" stroke-width="14" stroke-linecap="round"/><path d="M50 62V84Q50 94 60 92Q66 90 64 82" fill="none" stroke="#8e9bc4" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>',"m"],
+ant:["#e0674d",'<path d="M38 26Q30 8 18 10M62 26Q70 8 82 10" stroke="#6b2a1e" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="18" cy="10" r="5" fill="#6b2a1e"/><circle cx="82" cy="10" r="5" fill="#6b2a1e"/>',''],
+frg:["#6fd36f",'<circle cx="28" cy="28" r="17" fill="#6fd36f" stroke="rgba(0,0,0,.14)" stroke-width="2"/><circle cx="72" cy="28" r="17" fill="#6fd36f" stroke="rgba(0,0,0,.14)" stroke-width="2"/>','<path d="M22 66Q50 90 78 66" stroke="#2d7a2d" stroke-width="3.5" fill="#ff9aa8" stroke-linecap="round"/>',"mu"],
+snk:["#7bd05f",'','<circle cx="50" cy="30" r="5" fill="#4aa52f"/><circle cx="33" cy="38" r="4" fill="#4aa52f"/><circle cx="67" cy="38" r="4" fill="#4aa52f"/><path d="M50 74v12M50 86l-6 7M50 86l6 7" stroke="#ff4d4d" stroke-width="3" fill="none" stroke-linecap="round"/>']};
+function an(k){
+ if(k=="cloud")return'<svg viewBox="0 0 100 100"><path d="M24 76a18 18 0 0 1 2-36a24 24 0 0 1 46-4a20 20 0 0 1 4 40z" fill="#8a93b8"/><path d="M56 50L40 72h11l-5 20L68 66H56z" fill="#ffd23f" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/></svg>';
+ var d=D[k],f=d[3]||"",u=f.indexOf("u")>-1,ey=u?28:54,ex=u?28:36;
+ return'<svg viewBox="0 0 100 100">'+d[1]+'<circle cx="50" cy="58" r="37" fill="'+d[0]+'" stroke="rgba(0,0,0,.14)" stroke-width="2"/>'+d[2]+[ex,100-ex].map(function(x){return(u?'<circle cx="'+x+'" cy="'+ey+'" r="11" fill="#fff"/>':'')+'<circle cx="'+x+'" cy="'+ey+'" r="6" fill="#2b2552"/><circle cx="'+(x-2)+'" cy="'+(ey-2.5)+'" r="2.4" fill="#fff"/>'}).join("")+'<circle cx="25" cy="67" r="6" fill="#ff8fab" opacity=".5"/><circle cx="75" cy="67" r="6" fill="#ff8fab" opacity=".5"/>'+(f.indexOf("m")>-1?'':'<path d="M43 68q7 7 14 0" stroke="#2b2552" stroke-width="2.6" fill="none" stroke-linecap="round"/>')+'</svg>'}
+function ic(a){return a.k?an(a.k):a.e}
+var HC='<svg viewBox="0 0 40 30"><path d="M3 27L6 6l10 10L20 2l4 14L34 6l3 21z" fill="#ffd23f" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/></svg>',HH='<svg viewBox="0 0 40 34"><rect x="11" y="3" width="18" height="22" rx="3" fill="#3a3560"/><rect x="2" y="23" width="36" height="7" rx="3.5" fill="#3a3560"/><rect x="11" y="17" width="18" height="4" fill="#ff6b6b"/></svg>';
+var ph="";
+function photo(i){var f=i.files&&i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);ph=c.toDataURL("image/jpeg",.8);document.getElementById("pv").innerHTML='<img src="'+ph+'" alt="">';say("Que foto linda!")};im.src=r.result};r.readAsDataURL(f);i.value=""}
+function av(p,z,x){return p.photo?'<img class="av '+(x||"")+'" src="'+p.photo+'" style="width:'+z+'px;height:'+z+'px" alt="">':mc(p,z,x)}
+function kid(p,z,x){return p.photo?'<span class="ph">'+av(p,z,x)+'<span class="bd">'+mc(p,Math.round(z*.42))+'</span></span>':mc(p,z,x)}
+function tabs(a){return'<div class="tabs"><button class="'+(a?"":"on")+'" onclick="'+(P()?"home()":"start()")+'">🎮 Aventuras</button><button class="'+(a?"on":"")+'" onclick="res()">📚 Resumos</button></div>'}
+var RT=["Música, som e notas","Figuras e compasso","Endecagrama e solfejo","Ligadura, ponto e intervalos","Tercinas e fermata","Escalas maiores","Armadura de clave","Tonalidade e acidentes","Ritornello","Dinâmica","Acento métrico","Síncopa e contratempo","Ritmos iniciais","Notas pontuadas","Andamento","Frase e interpretação"];
+function res(){var h='<div class="top"><button class="back" onclick="'+(P()?'home()':'start()')+'">⬅ Voltar</button><span class="pill">📚 Resumos</span></div>'+tabs(1)+'<div class="rg">';
+ R.forEach(function(s,i){h+='<button class="rc" onclick="rv('+i+')"><img src="'+T[i]+'" alt=""><b>Fase '+(i+1)+'</b><small>'+(RT[i]||"")+'</small></button>'});
+ app.innerHTML=h+'</div>';window.scrollTo(0,0)}
+function rv(i,z){app.innerHTML='<div class="top"><button class="back" onclick="res()">⬅ Resumos</button><span class="pill">Fase '+(i+1)+'</span></div><p class="center" style="margin:6px 0"><b>'+(RT[i]||"")+'</b></p><div class="vw'+(z?' z':'')+'"><img src="'+R[i]+'" alt="Resumo da fase '+(i+1)+'"></div><div class="two" style="margin-top:12px"><button class="pb" '+(i?'':'disabled style="opacity:.4"')+' onclick="rv('+(i-1)+')">◀</button><button class="pb" onclick="rv('+i+','+(z?0:1)+')">'+(z?'🔍 Reduzir':'🔍 Ampliar')+'</button><button class="pb" '+(i<R.length-1?'':'disabled style="opacity:.4"')+' onclick="rv('+(i+1)+')">▶</button></div>';window.scrollTo(0,0)}
+var S={pl:[],cur:-1},app=document.getElementById("app"),G=null,pc=-1,ctx=null,cl=null;
+try{var sv=JSON.parse(localStorage.getItem("amf2")||"null");if(sv&&sv.pl)S.pl=sv.pl}catch(e){}
+function save(){try{localStorage.setItem("amf2",JSON.stringify({pl:S.pl}))}catch(e){}}
+function P(){return S.pl[S.cur]}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tot(p){var t=0;for(var k in p.prog)t+=p.prog[k];return t}
+function rank(t){return t>=12?["Maestro","👑"]:t>=6?["Músico","🎩"]:["Aprendiz",""]}
+function mc(p,z,x){var c=CO[p.co],r=rank(tot(p))[1];return'<div class="mc '+(x||"")+'" style="background:'+c.c+';width:'+z+'px;height:'+z+'px">'+(r?'<span class="hat" style="width:'+z*.42+'px">'+(r=="👑"?HC:HH)+'</span>':'')+an(c.k)+'</div>'}
+function stars(n){return"⭐".repeat(n)+"☆".repeat(3-n)}
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.9;u.pitch=1.25;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function audio(){if(!ctx){try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ctx&&ctx.state==="suspended")ctx.resume();return ctx}
+function play(s){var c=audio();if(!c)return;var t0=c.currentTime+.02;(Array.isArray(s)?s:[s]).forEach(function(n){note(c,n,t0+(n.at||0))})}
+function note(c,s,t){var o=c.createOscillator(),g=c.createGain(),d=s.d,a=s.a||.02,nd=o;o.type=s.w||"sine";o.frequency.value=s.f;
+ if(s.vib){var l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=s.f*s.vib;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+d+.1)}
+ if(s.lp){var f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=s.lp;o.connect(f);nd=f}
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(s.g,t+a);
+ if(s.dec){g.gain.exponentialRampToValueAtTime(.001,t+d)}else{g.gain.setValueAtTime(s.g,t+Math.max(a+.01,d-.08));g.gain.linearRampToValueAtTime(0,t+d)}
+ nd.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function dur(s){var a=Array.isArray(s)?s:[s],m=0;a.forEach(function(n){m=Math.max(m,(n.at||0)+n.d)});return m*1000}
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+
+function start(){S.cur=-1;if(!S.pl.length)return create();
+ var h='<div class="center" style="padding-top:18px"><h1>Aventura Musical 🎶</h1><p>Quem vai brincar hoje?</p></div><div class="pair">';
+ S.pl.forEach(function(p,i){h+='<button class="animal" onclick="enter('+i+')">'+kid(p,84)+'<b>'+esc(p.name)+'</b><span class="nm">⭐ '+tot(p)+'</span></button>'});
+ app.innerHTML=h+'</div><button class="big sun" onclick="create()">➕ Novo amiguinho</button><button class="big" onclick="res()">📚 Resumos</button><button class="link" onclick="apagar()">Apagar todos os jogadores (professor)</button>';
+}
+function apagar(){if(confirm("Apagar todos os jogadores e estrelas?")){S.pl=[];save();start()}}
+function create(){
+ pc=-1;ph="";
+ app.innerHTML='<div class="top">'+(S.pl.length?'<button class="back" onclick="start()">⬅ Voltar</button>':'')+'</div><h1 class="center" style="margin:4px 0">Vamos nos conhecer!</h1><p class="center">Qual é o seu nome?</p><input id="nm" class="inp" maxlength="14" autocomplete="off" placeholder="Digite aqui" onkeydown="if(event.key===\'Enter\')go()"><p class="center" style="margin-top:16px">Quer colocar a sua foto? (opcional)</p><div class="center"><div id="pv" class="pv">🙂</div><div class="two"><label class="pb">📷 Tirar foto<input type="file" accept="image/*" capture="user" hidden onchange="photo(this)"></label><label class="pb">🖼️ Galeria<input type="file" accept="image/*" hidden onchange="photo(this)"></label></div></div><p class="center" style="margin-top:16px">Escolha seu companheiro de aventura:</p><div class="co">'+CO.map(function(c,i){return'<button class="animal" id="co'+i+'" onclick="choose('+i+')"><span class="em">'+an(c.k)+'</span><span class="nm">'+c.n+'</span></button>'}).join("")+'</div><button class="big" onclick="go()">Começar a aventura! ▶</button>';
+ say("Qual é o seu nome? E escolha um companheiro de aventura!");
+}
+function choose(i){pc=i;CO.forEach(function(c,j){document.getElementById("co"+j).classList.toggle("sel",j===i)});var e=document.getElementById("co"+i);e.classList.remove("bounce");void e.offsetWidth;e.classList.add("bounce");say("Oi! Eu sou "+CO[i].n+"!")}
+function go(){
+ var n=document.getElementById("nm").value.trim();
+ if(!n){say("Escreva o seu nome!");var e=document.getElementById("nm");e.classList.remove("shake");void e.offsetWidth;e.classList.add("shake");return}
+ if(pc<0){say("Escolha um companheiro!");return}
+ n=n.charAt(0).toUpperCase()+n.slice(1);
+ S.pl.push({name:n,co:pc,photo:ph,prog:{0:0,1:0,2:0,3:0,4:0,5:0}});S.cur=S.pl.length-1;save();home();
+ say("Oi, "+n+"! Eu sou "+CO[pc].n+". Vamos aprender música juntos?");
+}
+function enter(i){S.cur=i;home();say("Oi de novo, "+P().name+"!")}
+function home(){
+ var p=P(),t=tot(p);
+ var h='<div class="top"><button class="back" onclick="start()">👥 Trocar</button><span class="pill">⭐ '+t+' de 18</span><span class="pill">'+rank(t)[0]+'</span></div>'+tabs(0)+'<div class="mascot">'+kid(p,92)+'<div class="bubble"><h1 style="font-size:1.5rem">Oi, '+esc(p.name)+'!</h1>Eu sou '+CO[p.co].n+'. Qual aventura vamos fazer hoje?</div></div><div class="path">';
+ LS.forEach(function(l,i){h+='<button class="lesson" onclick="lesson('+i+')"><span class="ico" style="background:'+l.c+'">'+l.e+'</span><span><small>Aventura '+(i+1)+'</small><b>'+l.t+'</b></span><span class="st">'+stars(p.prog[i])+'</span></button>'});
+ h+='<div class="lesson lock"><span class="ico" style="background:#fff0c9">🏠</span><span><small>Em breve</small><b>A casinha do pentagrama</b></span><span class="st">🔒</span></div></div>';
+ app.innerHTML=h;
+}
+function intro(l){return l.intro.replace(/#/g,P().name)}
+function lesson(i){
+ var l=LS[i],p=P(),h='<div class="top"><button class="back" onclick="home()">⬅ Voltar</button><span class="pill">'+l.t+'</span></div><div class="mascot">'+mc(p,84)+'<div class="bubble">'+esc(intro(l))+'</div></div><div class="pair'+(l.many?' many':'')+'">';
+ l.items.forEach(function(a,k){h+='<button class="animal" id="it'+k+'" onclick="hear('+i+','+k+')"><span class="em">'+ic(a)+'</span><span class="tag">'+a.tag+'</span>'+(a.n?'<span class="nm">'+a.n+'</span>':'')+'</button>'});
+ app.innerHTML=h+'</div><button class="big sun" onclick="say(intro(LS['+i+']))">🔊 Ouvir de novo</button><button class="big" onclick="game('+i+')">Vamos jogar! ▶</button>';
+ say(intro(l));
+}
+function hear(i,k){var a=LS[i].items[k],el=document.getElementById("it"+k);play(a.s);el.classList.remove("bounce");void el.offsetWidth;el.classList.add("bounce");setTimeout(function(){say(a.v)},Math.min(dur(a.s),1500)+100)}
+function game(i){
+ var n=LS[i].items.length,pool=[];while(pool.length<4)pool=pool.concat(shuf(Array.apply(null,Array(n)).map(function(_,k){return k})));
+ G={i:i,ans:pool.slice(0,4),n:0,err:0,lock:false};round();
+}
+function round(){
+ var l=LS[G.i],a=G.ans[G.n],p=P(),others=shuf(l.items.map(function(_,k){return k}).filter(function(k){return k!==a})).slice(0,l.items.length===2?1:2),opts=shuf(others.concat(a)),
+ h='<div class="top"><button class="back" onclick="lesson('+G.i+')">⬅ Voltar</button><span class="pill">'+l.t+'</span></div><div class="dots">';
+ for(var j=0;j<4;j++)h+='<i class="'+(j<G.n?"ok":(j===G.n?"on":""))+'"></i>';
+ h+='</div><div class="mascot" style="margin:6px 0">'+mc(p,64)+'<div class="bubble"><b>'+l.q+'</b></div></div><button class="listen" id="ls" onclick="replay()" aria-label="Ouvir o som">🔊</button><div class="pair">';
+ opts.forEach(function(k){var x=l.items[k];h+='<button class="animal" id="ch'+k+'" onclick="pick('+k+')"><span class="em">'+ic(x)+'</span><span class="nm" style="font-size:1em;color:var(--ink);font-weight:700">'+(x.n||x.tag)+'</span></button>'});
+ app.innerHTML=h+'</div>';G.lock=false;say(l.q);setTimeout(replay,1400);
+}
+function replay(){var s=LS[G.i].items[G.ans[G.n]].s,b=document.getElementById("ls");play(s);if(b){b.classList.add("play");setTimeout(function(){b.classList.remove("play")},Math.min(dur(s),1500))}}
+function pick(k){
+ if(G.lock)return;var el=document.getElementById("ch"+k);
+ if(k===G.ans[G.n]){G.lock=true;el.classList.add("right","bounce");confetti();say(["Muito bem!","Isso mesmo!","Você acertou!","Que ouvido bom!"][G.n]);G.n++;setTimeout(function(){G.n>=4?done():round()},1500)}
+ else{G.err++;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");say("Quase! Escute de novo, "+P().name+".");setTimeout(replay,1500)}
+}
+function done(){
+ var p=P(),l=LS[G.i],s=G.err===0?3:(G.err<3?2:1);if(s>p.prog[G.i])p.prog[G.i]=s;save();
+ var nx=G.i+1<LS.length?'<button class="big" onclick="lesson('+(G.i+1)+')">Próxima aventura ▶</button>':'';
+ app.innerHTML='<div class="center" style="padding-top:26px">'+kid(p,120,"dance")+'<h1 style="margin-top:22px">Parabéns, '+esc(p.name)+'!</h1><div class="stars-big">'+stars(s)+'</div><p>Você e '+CO[p.co].n+' completaram a aventura “'+l.t+'”!</p>'+nx+'<button class="big sun" onclick="game('+G.i+')">Jogar de novo ↻</button><button class="back" style="margin-top:16px" onclick="home()">Voltar ao mapa</button></div>';
+ confetti();confetti();say("Parabéns, "+p.name+"! Você ganhou "+s+(s>1?" estrelas!":" estrela!"));
+}
+function confetti(){var e=["⭐","🎵","🎶","✨","🎈"];for(var i=0;i<14;i++){var d=document.createElement("span");d.className="conf";d.textContent=e[i%5];d.style.left=Math.random()*95+"vw";d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(function(x){x.remove()},2600,d)}}
+start();
+</script>
+
+<script>
+/* Os PNGs enviados definem o visual das duas telas iniciais; os botões invisíveis preservam a arte e habilitam a interação. */
+document.documentElement.dataset.theme="light";
+var MSA_ASSETS={welcome:"./assets/home.png",map:"./assets/onboarding.png"};
+var MSA_MAP=[0,3,2,4,5];
+function stageMarkup(src,alt,cls){return '<div class="msa-stage '+(cls||'')+'"><img src="'+src+'" alt="'+alt+'" draggable="false">';}
+function create(){
+ pc=-1;ph="";
+ var s=stageMarkup(MSA_ASSETS.welcome,"Tela inicial MSA Kids: gatinho, campo para nome, opções de foto, seis companheiros e botão para começar.","onboarding");
+ s+='<input class="name-input" id="nm" maxlength="18" autocomplete="given-name" aria-label="Nome da criança" placeholder="Digite seu nome aqui" onkeydown="if(event.key===\'Enter\')go()" onfocus="voiceNamePrompt()">';
+ s+='<div class="photo-preview" id="pv" aria-hidden="true"></div>';
+ s+='<button class="hit" style="left:37.7%;top:43.2%;width:48%;height:5.5%" aria-label="Tirar foto com a câmera" onclick="document.getElementById(\'cameraFile\').click();say(\'Vamos tirar uma foto!\')"></button>';
+ s+='<button class="hit" style="left:37.7%;top:49.1%;width:48%;height:5.4%" aria-label="Escolher foto da galeria" onclick="document.getElementById(\'galleryFile\').click();say(\'Escolha uma foto bonita!\')"></button>';
+ s+='<input id="cameraFile" type="file" accept="image/*" capture="user" hidden onchange="photo(this)"><input id="galleryFile" type="file" accept="image/*" hidden onchange="photo(this)">';
+ var xs=[12.2,37.7,63.1],ys=[58.8,73.7];
+ CO.forEach(function(c,i){var col=i%3,row=Math.floor(i/3);s+='<button class="hit pet" id="pet'+i+'" style="left:'+xs[col]+'%;top:'+ys[row]+'%;width:24.6%;height:14.4%" aria-label="Escolher '+c.n+'" aria-pressed="false" onclick="chooseOverlay('+i+')"></button>'});
+ s+='<button class="hit" style="left:17%;top:89.5%;width:66%;height:9.1%" aria-label="Começar a aventura" onclick="go()"></button></div>';
+ app.innerHTML="<h1 class=\'sr-only\'>MSA Kids — Aventura Musical</h1>"+s;
+ var inp=document.getElementById("nm");inp.addEventListener("input",function(){if(this.value.trim().length===1)say("Muito bem! Digite seu nome.")});
+}
+function voiceNamePrompt(){if(!window.__msaNamePrompt){window.__msaNamePrompt=true;say("Oi, amiguinho! Eu sou a professora. Vamos nos conhecer! Qual é o seu nome? Depois escolha uma foto se quiser e toque no bichinho que vai acompanhar você.")}}
+function chooseOverlay(i){
+ pc=i;CO.forEach(function(c,j){var e=document.getElementById("pet"+j);e.classList.toggle("selected",j===i);e.setAttribute("aria-pressed",j===i?"true":"false")});
+ say("Oi! Eu sou "+CO[i].n+". Vamos brincar juntos!");
+}
+function go(){
+ var el=document.getElementById("nm"),n=el?el.value.trim():"";
+ if(!n){say("Qual é o seu nome, amiguinho? Toque no espaço branco e peça ajuda a um adulto se precisar.");if(el){el.focus();el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}return}
+ if(pc<0){say("Agora escolha seu companheiro de aventura!");return}
+ n=n.charAt(0).toLocaleUpperCase("pt-BR")+n.slice(1);
+ S.pl.push({name:n,co:pc,photo:ph,prog:{0:0,1:0,2:0,3:0,4:0,5:0}});S.cur=S.pl.length-1;save();home();say("Muito bem, "+n+"! Eu sou a professora. Vamos aprender música brincando? Toque em uma aventura para começar.");
+}
+function home(){
+ var p=P();if(!p){create();return}
+ var s=stageMarkup(MSA_ASSETS.map,"Tela do mapa MSA Kids: apresentação musical e cinco botões coloridos para começar as aventuras.","home-screen");
+ s+='<button class="hit" style="left:5%;top:1%;width:23%;height:6.3%" aria-label="Início: voltar para identificação" onclick="create()"></button>';
+ s+='<button class="hit" style="left:69%;top:1%;width:28%;height:6.3%" aria-label="Ouvir novamente" onclick="welcomeVoice()"></button>';
+ var rows=[43.3,53.4,63.2,72.6,82.4];
+ MSA_MAP.forEach(function(lessonId,i){s+='<button class="hit" style="left:16%;top:'+rows[i]+'%;width:71%;height:9.2%" aria-label="Abrir '+['Música e Som','Instrumentos Musicais','Propriedades do Som','Elementos da Música','Notas e Teoria Musical'][i]+'" onclick="lesson('+lessonId+')"></button>'});
+ s+='<button class="hit" style="left:27%;top:91.2%;width:47%;height:8%" aria-label="Vamos começar" onclick="lesson(0)"></button></div>';
+ app.innerHTML="<h1 class=\'sr-only\'>Aventura Musical MSA Kids</h1>"+s;
+}
+function welcomeVoice(){var p=P();say("Olá, "+(p?p.name:"amiguinho")+"! Vamos aprender sobre música? Eu sou a professora. Escolha uma aventura colorida ou toque em vamos começar.")}
+function start(){create()}
+function enter(i){S.cur=i;home();welcomeVoice()}
+/* Voz mais pausada e clara; o navegador/dispositivo fornece a voz infantil em português disponível. */
+function say(t){try{if(!('speechSynthesis' in window))return;var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.83;u.pitch=1.17;u.volume=1;var vs=speechSynthesis.getVoices();var v=vs.find(function(x){return x.lang&&x.lang.toLowerCase()==="pt-br"})||vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf("pt")===0});if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* Exibe a foto escolhida sobre o círculo decorativo da referência. */
+var __msaPhoto=photo;
+function photo(i){var f=i.files&&i.files[0];if(!f)return;if(!f.type.match(/^image\//)){say("Escolha uma imagem, por favor.");return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),sz=Math.min(im.width,im.height);c.width=c.height=320;c.getContext("2d").drawImage(im,(im.width-sz)/2,(im.height-sz)/2,sz,sz,0,0,320,320);ph=c.toDataURL("image/jpeg",.84);var pv=document.getElementById("pv");pv.style.backgroundImage="url(\'"+ph+"\')";pv.classList.add("ready");pv.setAttribute("aria-hidden","false");say("Que foto linda!")};im.src=r.result};r.readAsDataURL(f);i.value=""}
+create();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+</script>
+
+<script src="./assets/experience.js"></script>
+</body>
+</html>
