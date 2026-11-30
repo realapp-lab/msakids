@@ -261,9 +261,12 @@ document.documentElement.dataset.theme="light";
 var MSA_ASSETS={welcome:"./assets/home.png",map:"./assets/onboarding.png"};
 var MSA_MAP=[0,3,2,4,5];
 function stageMarkup(src,alt,cls){return '<div class="msa-stage '+(cls||'')+'"><img src="'+src+'" alt="'+alt+'" draggable="false">';}
+var __msaProfilePickerOpen=false;
 function create(){
  pc=-1;ph="";
- var s=stageMarkup(MSA_ASSETS.welcome,"Tela inicial MSA Kids: gatinho, campo para nome, opções de foto, seis companheiros e botão para começar.","onboarding");
+ var hasBack=__msaProfilePickerOpen;
+ var nav=hasBack?'<div class="screen-nav"><button class="back" type="button" onclick="start(true)">⬅ Voltar</button></div>':'';
+ var s=stageMarkup(MSA_ASSETS.welcome,"Tela inicial MSA Kids: gatinho, campo para nome, opções de foto, seis companheiros e botão para começar.","onboarding"+(hasBack?" has-back":""));
  s+='<input class="name-input" id="nm" maxlength="18" autocomplete="given-name" aria-label="Nome da criança" placeholder="Digite seu nome aqui" onkeydown="if(event.key===\'Enter\')go()" onfocus="voiceNamePrompt()">';
  s+='<div class="photo-preview" id="pv" aria-hidden="true"></div>';
  s+='<button class="hit" style="left:37.7%;top:43.2%;width:48%;height:5.5%" aria-label="Tirar foto com a câmera" onclick="document.getElementById(\'cameraFile\').click();say(\'Vamos tirar uma foto!\')"></button>';
@@ -272,7 +275,7 @@ function create(){
  var xs=[12.2,37.7,63.1],ys=[58.8,73.7];
  CO.forEach(function(c,i){var col=i%3,row=Math.floor(i/3);s+='<button class="hit pet" id="pet'+i+'" style="left:'+xs[col]+'%;top:'+ys[row]+'%;width:24.6%;height:14.4%" aria-label="Escolher '+c.n+'" aria-pressed="false" onclick="chooseOverlay('+i+')"></button>'});
  s+='<button class="hit" style="left:17%;top:89.5%;width:66%;height:9.1%" aria-label="Começar a aventura" onclick="go()"></button></div>';
- app.innerHTML="<h1 class=\'sr-only\'>MSA Kids — Aventura Musical</h1>"+s;
+ app.innerHTML=nav+"<h1 class=\'sr-only\'>MSA Kids — Aventura Musical</h1>"+s;
  var inp=document.getElementById("nm");inp.addEventListener("input",function(){if(this.value.trim().length===1)say("Muito bem! Digite seu nome.")});
 }
 function voiceNamePrompt(){if(!window.__msaNamePrompt){window.__msaNamePrompt=true;say("Oi, amiguinho! Eu sou a professora. Vamos nos conhecer! Qual é o seu nome? Depois escolha uma foto se quiser e toque no bichinho que vai acompanhar você.")}}
@@ -285,7 +288,7 @@ function go(){
  if(!n){say("Qual é o seu nome, amiguinho? Toque no espaço branco e peça ajuda a um adulto se precisar.");if(el){el.focus();el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}return}
  if(pc<0){say("Agora escolha seu companheiro de aventura!");return}
  n=n.charAt(0).toLocaleUpperCase("pt-BR")+n.slice(1);
- S.pl.push({name:n,co:pc,photo:ph,prog:{0:0,1:0,2:0,3:0,4:0,5:0}});S.cur=S.pl.length-1;save();home();say("Muito bem, "+n+"! Eu sou a professora. Vamos aprender música brincando? Toque em uma aventura para começar.");
+ S.pl.push({name:n,co:pc,photo:ph,prog:{0:0,1:0,2:0,3:0,4:0,5:0}});S.cur=S.pl.length-1;__msaProfilePickerOpen=false;save();home();say("Muito bem, "+n+"! Eu sou a professora. Vamos aprender música brincando? Toque em uma aventura para começar.");
 }
 function home(){
  var p=P();if(!p){create();return}
@@ -298,14 +301,33 @@ function home(){
  app.innerHTML="<h1 class=\'sr-only\'>Aventura Musical MSA Kids</h1>"+s;
 }
 function welcomeVoice(){var p=P();say("Olá, "+(p?p.name:"amiguinho")+"! Vamos aprender sobre música? Eu sou a professora. Escolha uma aventura colorida ou toque em vamos começar.")}
-function start(){create()}
-function enter(i){S.cur=i;home();welcomeVoice()}
+function profilePicker(){
+ S.cur=-1;
+ var h='<main class="profile-picker"><div class="center picker-heading"><h1>Quem vai brincar?</h1><p>Toque no seu bichinho para entrar.</p></div><div class="profile-list">';
+ S.pl.forEach(function(p,i){h+='<article class="profile-entry"><button class="profile-enter" type="button" onclick="enter('+i+')">'+kid(p,68)+'<strong>'+esc(p.name)+'</strong><span>Toque para entrar · ⭐ '+tot(p)+'</span></button><button class="profile-delete" type="button" aria-label="Excluir perfil de '+esc(p.name)+'" title="Excluir perfil" onclick="deleteProfile('+i+')">🗑️</button></article>'});
+ if(!S.pl.length)h+='<p class="empty-profiles">Ainda não há amiguinhos salvos.</p>';
+ h+='</div><button class="big sun" type="button" onclick="newProfile()">➕ Novo amiguinho</button></main>';
+ app.innerHTML=h;
+ say(S.pl.length?"Quem vai brincar? Toque no seu bichinho para entrar, ou toque em novo amiguinho para criar um perfil.":"Ainda não há amiguinhos salvos. Toque em novo amiguinho para começar.");
+}
+function start(showEmpty){
+ if(!S.pl.length&&!showEmpty){__msaProfilePickerOpen=false;create();return}
+ __msaProfilePickerOpen=!!showEmpty;profilePicker();
+}
+function newProfile(){__msaProfilePickerOpen=true;create()}
+function deleteProfile(i){
+ var p=S.pl[i];if(!p)return;
+ if(!confirm("Excluir o perfil de "+p.name+" e todo o progresso salvo neste aparelho? Esta ação não pode ser desfeita."))return;
+ S.pl.splice(i,1);S.cur=-1;save();start(true);
+ say(S.pl.length?"Perfil excluído. Escolha quem vai brincar.":"Perfil excluído. Você pode criar um novo amiguinho quando quiser.");
+}
+function enter(i){S.cur=i;__msaProfilePickerOpen=false;home();welcomeVoice()}
 /* Voz mais pausada e clara; o navegador/dispositivo fornece a voz infantil em português disponível. */
 function say(t){try{if(!('speechSynthesis' in window))return;var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.83;u.pitch=1.17;u.volume=1;var vs=speechSynthesis.getVoices();var v=vs.find(function(x){return x.lang&&x.lang.toLowerCase()==="pt-br"})||vs.find(function(x){return x.lang&&x.lang.toLowerCase().indexOf("pt")===0});if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 /* Exibe a foto escolhida sobre o círculo decorativo da referência. */
 var __msaPhoto=photo;
 function photo(i){var f=i.files&&i.files[0];if(!f)return;if(!f.type.match(/^image\//)){say("Escolha uma imagem, por favor.");return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),sz=Math.min(im.width,im.height);c.width=c.height=320;c.getContext("2d").drawImage(im,(im.width-sz)/2,(im.height-sz)/2,sz,sz,0,0,320,320);ph=c.toDataURL("image/jpeg",.84);var pv=document.getElementById("pv");pv.style.backgroundImage="url(\'"+ph+"\')";pv.classList.add("ready");pv.setAttribute("aria-hidden","false");say("Que foto linda!")};im.src=r.result};r.readAsDataURL(f);i.value=""}
-create();
+start();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 </script>
 
