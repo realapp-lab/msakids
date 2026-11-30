@@ -116,6 +116,7 @@ body{user-select:none;overflow-x:hidden}
 </head>
 <body>
 <div id="app"></div>
+<button class="voice-stop" type="button" aria-label="Parar a voz e os sons" title="Parar a voz e os sons" onclick="stopVoice()"><span aria-hidden="true">■</span></button>
 <script>
 var CO=[{k:"cat",n:"Mimi",c:"#ffd9e8"},{k:"dog",n:"Totó",c:"#ffe8c2"},{k:"uni",n:"Estrela",c:"#e8dcff"},{k:"panda",n:"Bambu",c:"#d8f3e4"},{k:"rex",n:"Rex",c:"#d4f0b8"},{k:"bunny",n:"Nuvem",c:"#cfe9ff"}];
 function seq(fs,step,d,g){return fs.map(function(f,i){return{f:f,at:i*step,d:d,g:g,w:"triangle",dec:1}})}
@@ -171,6 +172,9 @@ function res(){var h='<div class="top"><button class="back" onclick="'+(P()?'hom
  app.innerHTML=h+'</div>';window.scrollTo(0,0)}
 function rv(i,z){app.innerHTML='<div class="top"><button class="back" onclick="res()">⬅ Resumos</button><span class="pill">Fase '+(i+1)+'</span></div><p class="center" style="margin:6px 0"><b>'+(RT[i]||"")+'</b></p><div class="vw'+(z?' z':'')+'"><img src="'+R[i]+'" alt="Resumo da fase '+(i+1)+'"></div><div class="two" style="margin-top:12px"><button class="pb" '+(i?'':'disabled style="opacity:.4"')+' onclick="rv('+(i-1)+')">◀</button><button class="pb" onclick="rv('+i+','+(z?0:1)+')">'+(z?'🔍 Reduzir':'🔍 Ampliar')+'</button><button class="pb" '+(i<R.length-1?'':'disabled style="opacity:.4"')+' onclick="rv('+(i+1)+')">▶</button></div>';window.scrollTo(0,0)}
 var S={pl:[],cur:-1},app=document.getElementById("app"),G=null,pc=-1,ctx=null,cl=null;
+var __msaPendingAudio=[];
+function scheduleMsaAudio(fn,delay){var id=setTimeout(function(){__msaPendingAudio=__msaPendingAudio.filter(function(x){return x!==id});fn()},delay);__msaPendingAudio.push(id);return id}
+function stopVoice(){try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){};__msaPendingAudio.forEach(function(id){clearTimeout(id)});__msaPendingAudio=[];try{if(ctx&&ctx.state!=="closed"){var old=ctx;ctx=null;old.close().catch(function(){})}else ctx=null}catch(e){ctx=null}var b=document.querySelector(".voice-stop");if(b){b.classList.remove("stopped");void b.offsetWidth;b.classList.add("stopped");setTimeout(function(){b.classList.remove("stopped")},400)}}
 try{var sv=JSON.parse(localStorage.getItem("amf2")||"null");if(sv&&sv.pl)S.pl=sv.pl}catch(e){}
 function save(){try{localStorage.setItem("amf2",JSON.stringify({pl:S.pl}))}catch(e){}}
 function P(){return S.pl[S.cur]}
@@ -227,7 +231,7 @@ function lesson(i){
  app.innerHTML=h+'</div><button class="big sun" onclick="say(intro(LS['+i+']))">🔊 Ouvir de novo</button><button class="big" onclick="game('+i+')">Vamos jogar! ▶</button>';
  say(intro(l));
 }
-function hear(i,k){var a=LS[i].items[k],el=document.getElementById("it"+k);play(a.s);el.classList.remove("bounce");void el.offsetWidth;el.classList.add("bounce");setTimeout(function(){say(a.v)},Math.min(dur(a.s),1500)+100)}
+function hear(i,k){var a=LS[i].items[k],el=document.getElementById("it"+k);play(a.s);el.classList.remove("bounce");void el.offsetWidth;el.classList.add("bounce");scheduleMsaAudio(function(){say(a.v)},Math.min(dur(a.s),1500)+100)}
 function game(i){
  var n=LS[i].items.length,pool=[];while(pool.length<4)pool=pool.concat(shuf(Array.apply(null,Array(n)).map(function(_,k){return k})));
  G={i:i,ans:pool.slice(0,4),n:0,err:0,lock:false};round();
@@ -238,13 +242,13 @@ function round(){
  for(var j=0;j<4;j++)h+='<i class="'+(j<G.n?"ok":(j===G.n?"on":""))+'"></i>';
  h+='</div><div class="mascot" style="margin:6px 0">'+mc(p,64)+'<div class="bubble"><b>'+l.q+'</b></div></div><button class="listen" id="ls" onclick="replay()" aria-label="Ouvir o som">🔊</button><div class="pair">';
  opts.forEach(function(k){var x=l.items[k];h+='<button class="animal" id="ch'+k+'" onclick="pick('+k+')"><span class="em">'+ic(x)+'</span><span class="nm" style="font-size:1em;color:var(--ink);font-weight:700">'+(x.n||x.tag)+'</span></button>'});
- app.innerHTML=h+'</div>';G.lock=false;say(l.q);setTimeout(replay,1400);
+ app.innerHTML=h+'</div>';G.lock=false;say(l.q);scheduleMsaAudio(replay,1400);
 }
 function replay(){var s=LS[G.i].items[G.ans[G.n]].s,b=document.getElementById("ls");play(s);if(b){b.classList.add("play");setTimeout(function(){b.classList.remove("play")},Math.min(dur(s),1500))}}
 function pick(k){
  if(G.lock)return;var el=document.getElementById("ch"+k);
  if(k===G.ans[G.n]){G.lock=true;el.classList.add("right","bounce");confetti();say(["Muito bem!","Isso mesmo!","Você acertou!","Que ouvido bom!"][G.n]);G.n++;setTimeout(function(){G.n>=4?done():round()},1500)}
- else{G.err++;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");say("Quase! Escute de novo, "+P().name+".");setTimeout(replay,1500)}
+ else{G.err++;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");say("Quase! Escute de novo, "+P().name+".");scheduleMsaAudio(replay,1500)}
 }
 function done(){
  var p=P(),l=LS[G.i],s=G.err===0?3:(G.err<3?2:1);if(s>p.prog[G.i])p.prog[G.i]=s;save();
