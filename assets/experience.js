@@ -1,4 +1,4 @@
-/* Conteúdo MSA Kids: dez fases, resumo ilustrado e orientação falada em cada tela. */
+/* Conteúdo MSA Kids: dezesseis fases, resumo ilustrado e orientação falada em cada tela. */
 (function(){
   var tone=function(f,d,g,w){return{f:f,d:d,g:g||.2,w:w||"sine",dec:1}};
   var seq=function(fs,step,d,g){return fs.map(function(f,i){return{f:f,at:i*step,d:d,g:g||.2,w:"triangle",dec:1}})};
@@ -18,11 +18,16 @@
       {n:"Duas batidinhas",e:"♫",tag:"COLCHEIAS",v:"Duas colcheias fazem duas batidinhas rápidas.",s:seq([523,523],.18,.14,.22)},
       {n:"Pausa",e:"🤫",tag:"SILÊNCIO",v:"A pausa representa o silêncio na música.",s:{f:440,d:.55,g:0}}
     ]},
-    {title:"Endecagrama e solfejo",icon:"📜",sub:"Notas, claves e pulso",intro:"A pauta ajuda a colocar as notas no lugar. A clave dá nome às notas. No solfejo cantamos as notas; na leitura rítmica falamos o ritmo. Vamos acompanhar as batidas!",question:"Ouça as notas e toque na figura que combina com a música.",items:[
-      {n:"Clave de Sol",e:"𝄞",tag:"NOTAS AGUDAS",v:"A clave de Sol ajuda a encontrar as notas na pauta.",s:seq([392,440,494],.22,.28,.22)},
-      {n:"Dó, Ré, Mi",e:"🎹",tag:"NOTAS SUBINDO",v:"Dó, Ré e Mi são notas musicais em sequência.",s:seq([262,294,330],.27,.28,.22)},
-      {n:"Solfejo",e:"🎤",tag:"CANTAR NOTAS",v:"No solfejo, cantamos o nome das notas.",s:seq([330,392,440],.32,.35,.2)},
-      {n:"Leitura rítmica",e:"🗣️",tag:"FALAR O RITMO",v:"Na leitura rítmica, falamos Tá seguindo as batidas.",s:[0,.3,.6,.9].map(function(t){return{f:190,at:t,d:.12,g:.32,w:"triangle",dec:1}})},
+    {title:"Endecagrama e solfejo",icon:"📜",sub:"Aprenda as sete notas e encontre-as na pauta",intro:"Vamos conhecer as sete notinhas: Dó, Ré, Mi, Fá, Sol, Lá e Si. Cada uma tem seu lugar na escadinha e na pauta. Depois do Si, começa outro Dó, mais agudo. A pauta tem cinco linhas e quatro espaços; contamos de baixo para cima. A clave de Sol ajuda a encontrar as notas. Toque em cada notinha para ouvir!",question:"Ouça a nota e escolha o nome que combina.",items:[
+      {n:"Dó",e:"🔴",tag:"1ª NOTA",v:"Dó. É a primeira nota da escadinha.",s:tone(262,.62,.24,"triangle")},
+      {n:"Ré",e:"🟠",tag:"2ª NOTA",v:"Ré vem depois do Dó e soa um pouquinho mais aguda.",s:tone(294,.62,.24,"triangle")},
+      {n:"Mi",e:"🟡",tag:"3ª NOTA",v:"Mi vem depois do Ré.",s:tone(330,.62,.24,"triangle")},
+      {n:"Fá",e:"🟢",tag:"4ª NOTA",v:"Fá vem depois do Mi.",s:tone(349,.62,.24,"triangle")},
+      {n:"Sol",e:"🔵",tag:"5ª NOTA",v:"Sol vem depois do Fá.",s:tone(392,.62,.24,"triangle")},
+      {n:"Lá",e:"🟣",tag:"6ª NOTA",v:"Lá vem depois do Sol.",s:tone(440,.62,.24,"triangle")},
+      {n:"Si",e:"🟤",tag:"7ª NOTA",v:"Si vem depois do Lá. Depois do Si, a escadinha recomeça no Dó.",s:tone(494,.62,.24,"triangle")},
+      {n:"Clave de Sol",e:"𝄞",tag:"CHAVE DA PAUTA",v:"A clave de Sol ajuda a encontrar o nome das notas na pauta.",s:seq([392,440,494],.22,.28,.22)},
+      {n:"Solfejo",e:"🎤",tag:"CANTAR AS NOTAS",v:"No solfejo, cantamos o nome das notas.",s:seq([330,392,440],.32,.35,.2)},
       {n:"Metrônomo",e:"⏱️",tag:"PULSO REGULAR",v:"O metrônomo marca batidas regulares.",s:[0,.5,1,1.5].map(function(t){return{f:880,at:t,d:.1,g:.24,w:"sine",dec:1}})}
     ]},
     {title:"Ligaduras, intervalos e compassos",icon:"🐸",sub:"Notas que se unem e saltos musicais",intro:"A ligadura de valor junta notas iguais para prolongar o som. O ponto de aumento deixa a nota mais comprida. Um intervalo é o salto de uma nota até outra. Vamos ouvir os saltos!",question:"Escute o salto musical e escolha a imagem que combina.",items:[
@@ -69,13 +74,52 @@
       {n:"Forte",e:"📣",tag:"FORTE",v:"Forte: tocamos com som mais intenso.",s:tone(440,.65,.28)},
       {n:"Crescendo",e:"📈",tag:"FICA MAIS FORTE",v:"Crescendo: o som aumenta aos pouquinhos.",s:[.04,.08,.13,.2,.29].map(function(g,i){return{f:392,at:i*.22,d:.2,g:g,w:"triangle",dec:1}})},
       {n:"Decrescendo",e:"📉",tag:"FICA MAIS SUAVE",v:"Decrescendo: o som diminui aos pouquinhos.",s:[.29,.22,.15,.08,.04].map(function(g,i){return{f:392,at:i*.22,d:.2,g:g,w:"triangle",dec:1}})}
+    ]},
+    {title:"Acento métrico",icon:"🥁",sub:"Sentir batidas fortes e suaves",intro:"A música tem batidas que podem ser fortes ou suaves. O acento métrico ajuda a sentir o começo de cada compasso. Vamos bater palmas e ouvir grupos de dois, três e quatro tempos!",question:"Ouça as batidas. Qual desenho mostra o acento que você escutou?",items:[
+      {n:"Tempo forte",e:"👏",tag:"BATE MAIS FORTE",v:"O primeiro tempo do compasso costuma ser o mais forte.",s:[{f:190,at:0,d:.18,g:.38,w:"triangle",dec:1},{f:190,at:.35,d:.18,g:.17,w:"triangle",dec:1},{f:190,at:.7,d:.18,g:.17,w:"triangle",dec:1},{f:190,at:1.05,d:.18,g:.17,w:"triangle",dec:1}]},
+      {n:"Compasso binário",e:"2️⃣",tag:"FORTE, SUAVE",v:"No compasso binário, sentimos dois tempos: forte e suave.",s:[{f:190,at:0,d:.18,g:.38,w:"triangle",dec:1},{f:190,at:.35,d:.18,g:.17,w:"triangle",dec:1}]},
+      {n:"Compasso ternário",e:"3️⃣",tag:"FORTE, SUAVE, SUAVE",v:"No compasso ternário, sentimos três tempos: forte, suave e suave.",s:[{f:190,at:0,d:.18,g:.38,w:"triangle",dec:1},{f:190,at:.35,d:.18,g:.17,w:"triangle",dec:1},{f:190,at:.7,d:.18,g:.17,w:"triangle",dec:1}]},
+      {n:"Compasso quaternário",e:"4️⃣",tag:"QUATRO TEMPOS",v:"No compasso quaternário, sentimos quatro tempos. O primeiro é forte.",s:[{f:190,at:0,d:.18,g:.38,w:"triangle",dec:1},{f:190,at:.35,d:.18,g:.17,w:"triangle",dec:1},{f:190,at:.7,d:.18,g:.25,w:"triangle",dec:1},{f:190,at:1.05,d:.18,g:.17,w:"triangle",dec:1}]}
+    ]},
+    {title:"Síncopa e contratempo",icon:"🪇",sub:"Brincar com o lugar das batidas",intro:"Às vezes, a música destaca uma parte fraquinha do tempo e surpreende nossos ouvidos. Na síncopa, o som começa numa parte fraca e continua sobre uma parte forte. No contratempo, ouvimos som na parte fraca enquanto a parte forte fica em silêncio. Vamos escutar com atenção!",question:"Qual exemplo combina com o que a professora explicou?",items:[
+      {n:"Pulso regular",e:"💓",tag:"BATIDAS NO LUGAR",v:"No pulso regular, as batidas chegam sempre no mesmo lugar.",s:[0,.4,.8,1.2].map(function(t){return{f:180,at:t,d:.16,g:.25,w:"triangle",dec:1}})},
+      {n:"Síncopa",e:"🪇",tag:"SURPRESA NO TEMPO",v:"Na síncopa, o som começa na parte fraca e continua quando chega a parte forte.",s:[{f:440,at:.2,d:.6,g:.27,w:"triangle",dec:1},{f:180,at:.4,d:.12,g:.2,w:"triangle",dec:1},{f:180,at:.8,d:.12,g:.2,w:"triangle",dec:1},{f:180,at:1.2,d:.12,g:.2,w:"triangle",dec:1}]},
+      {n:"Contratempo",e:"🤫",tag:"SOM E SILÊNCIO",v:"No contratempo, o som aparece na parte fraca e a parte forte fica em silêncio.",s:[{f:440,at:.2,d:.12,g:.27,w:"triangle",dec:1},{f:440,at:.6,d:.12,g:.27,w:"triangle",dec:1},{f:440,at:1,d:.12,g:.27,w:"triangle",dec:1}]},
+      {n:"Pausa",e:"🤫",tag:"UM MOMENTO DE SILÊNCIO",v:"A pausa mostra um momento de silêncio na música.",s:{f:440,d:.55,g:0}}
+    ]},
+    {title:"Ritmos iniciais",icon:"🪘",sub:"Ta, ti-ti, som longo e silêncio",intro:"Vamos montar ritmos curtinhos com palmas! Uma batida pode ser TA. Duas batidinhas rápidas podem ser TI-TI. Também podemos segurar o som ou fazer silêncio. Ouça e imite!",question:"Escute o padrão e escolha o ritmo que combina.",items:[
+      {n:"TA",e:"👏",tag:"UMA BATIDA",v:"TA: uma batida no pulso.",s:{f:220,d:.28,g:.3,w:"triangle",dec:1}},
+      {n:"TI-TI",e:"👏👏",tag:"DUAS BATIDAS RÁPIDAS",v:"TI-TI: duas batidinhas rápidas no mesmo pulso.",s:[{f:220,at:0,d:.12,g:.28,w:"triangle",dec:1},{f:220,at:.16,d:.12,g:.28,w:"triangle",dec:1}]},
+      {n:"TA-A",e:"🎵",tag:"SEGURA O SOM",v:"TA-A: fazemos um som e seguramos por mais tempo.",s:{f:330,d:.65,g:.24,w:"triangle",dec:1}},
+      {n:"Pausa",e:"🤫",tag:"SILÊNCIO",v:"Na pausa, não batemos: esperamos em silêncio.",s:{f:220,d:.5,g:0}},
+      {n:"Ritmo misturado",e:"🥁",tag:"OUÇA A SEQUÊNCIA",v:"Este ritmo mistura uma batida, duas rápidas e outra batida.",s:[{f:220,at:0,d:.18,g:.28,w:"triangle",dec:1},{f:220,at:.42,d:.1,g:.25,w:"triangle",dec:1},{f:220,at:.56,d:.1,g:.25,w:"triangle",dec:1},{f:220,at:.95,d:.18,g:.28,w:"triangle",dec:1}]}
+    ]},
+    {title:"Notas pontuadas",icon:"🎶",sub:"O pontinho faz o som durar mais",intro:"Quando colocamos um ponto ao lado de uma nota, ela fica mais comprida: o ponto acrescenta metade do valor da nota. Uma semínima pontuada dura um tempo e meio. Vamos ouvir a diferença!",question:"Qual desenho mostra a nota com ponto ou sua duração?",items:[
+      {n:"Semínima",e:"♩",tag:"UM TEMPO",v:"A semínima sem ponto vale um tempo neste exemplo.",s:tone(440,.42,.22,"triangle")},
+      {n:"Semínima pontuada",e:"♩·",tag:"UM TEMPO E MEIO",v:"O ponto acrescenta metade do valor. A semínima pontuada dura um tempo e meio.",s:tone(440,.66,.22,"triangle")},
+      {n:"Mínima pontuada",e:"𝅗𝅥·",tag:"MAIS METADE",v:"O ponto também aumenta a duração da mínima, acrescentando metade do seu valor.",s:tone(392,1.05,.2,"triangle")},
+      {n:"Ligadura",e:"〰️",tag:"UNE NOTAS IGUAIS",v:"A ligadura também pode prolongar o som, unindo notas iguais.",s:seq([440,440],.02,.62,.22)}
+    ]},
+    {title:"Andamento",icon:"🏃",sub:"Lento, moderado, rápido e mudanças",intro:"Andamento é a velocidade da música. Ela pode caminhar devagar, andar num passo moderado ou correr bem rápido. Às vezes, a música acelera ou vai ficando mais lenta. Vamos acompanhar o pulso!",question:"Ouça a velocidade. Qual desenho combina com este andamento?",items:[
+      {n:"Lento",e:"🐢",tag:"PASSO DEVAGAR",v:"Lento: as batidas vêm devagar.",s:[0,.8,1.6].map(function(t){return{f:220,at:t,d:.12,g:.24,w:"triangle",dec:1}})},
+      {n:"Moderado",e:"🚶",tag:"PASSO TRANQUILO",v:"Moderado: as batidas seguem num passo tranquilo.",s:[0,.45,.9,1.35].map(function(t){return{f:220,at:t,d:.12,g:.24,w:"triangle",dec:1}})},
+      {n:"Rápido",e:"🐇",tag:"PASSO LIGEIRO",v:"Rápido: as batidas vêm juntinhas e ligeiras.",s:[0,.2,.4,.6,.8,1].map(function(t){return{f:220,at:t,d:.1,g:.24,w:"triangle",dec:1}})},
+      {n:"Accelerando",e:"📈",tag:"VAI ACELERANDO",v:"Accelerando: a música vai ficando mais rápida aos poucos.",s:[0,.65,1.15,1.55,1.85].map(function(t){return{f:220,at:t,d:.12,g:.24,w:"triangle",dec:1}})},
+      {n:"Rallentando",e:"📉",tag:"VAI DESACELERANDO",v:"Rallentando: a música vai ficando mais lenta aos poucos.",s:[0,.2,.6,1.15,1.8].map(function(t){return{f:220,at:t,d:.12,g:.24,w:"triangle",dec:1}})}
+    ]},
+    {title:"Frase e interpretação",icon:"🎭",sub:"Tocar com intenção e expressão",intro:"Uma frase musical é como uma pequena ideia: tem um começo, um caminho e um final. Ao interpretar, tocamos com cuidado e expressão, percebendo quando respirar, ligar os sons ou deixá-los mais curtinhos. Vamos ouvir a música contar uma ideia!",question:"Qual desenho combina com o jeito de tocar?",items:[
+      {n:"Frase musical",e:"💬",tag:"IDEIA MUSICAL",v:"A frase musical é uma ideia que começa, se desenvolve e termina.",s:seq([262,294,330,392],.28,.24,.2)},
+      {n:"Respirar",e:"🌬️",tag:"PAUSA NATURAL",v:"A respiração ajuda a separar frases e preparar a próxima ideia musical.",s:[{f:330,d:.32,g:.2,w:"sine"},{f:440,at:.55,d:.32,g:.2,w:"sine"},{f:392,at:1.1,d:.32,g:.2,w:"sine"}]},
+      {n:"Legato",e:"🌊",tag:"SONS LIGADOS",v:"Legato: tocamos as notas de um jeito ligado e suave.",s:seq([330,349,392,440],.18,.24,.2)},
+      {n:"Staccato",e:"🫧",tag:"SONS CURTINHOS",v:"Staccato: tocamos as notas curtinhas e separadas.",s:seq([330,349,392,440],.18,.08,.24)},
+      {n:"Expressão",e:"🎨",tag:"MÚSICA COM SENTIMENTO",v:"Interpretar é tocar com intenção, respeitando o andamento e a expressão da música.",s:[{f:330,d:.25,g:.12,w:"sine"},{f:392,at:.3,d:.32,g:.2,w:"sine"},{f:440,at:.68,d:.55,g:.28,w:"sine"}]}
     ]}
   ];
   var ZONES=[{title:"Música e sons",icon:"🎵",intro:"Vamos descobrir como a música é feita e brincar com as figuras musicais.",phases:[0,1]},
-    {title:"Notas e leitura",icon:"📜",intro:"Vamos passear pela pauta, pelas notas e pelos compassos.",phases:[2,3]},
-    {title:"Ritmos especiais",icon:"🐸",intro:"Agora vamos brincar com tercinas, fermatas, tons e escalas.",phases:[4,5]},
-    {title:"Compassos e tonalidade",icon:"🔑",intro:"Vamos contar tempos e descobrir como as notas se organizam.",phases:[6,7]},
-    {title:"Repetição e expressão",icon:"🎚️",intro:"No final, vamos repetir trechos e fazer a música crescer e suavizar.",phases:[8,9]}];
+    {title:"Notas e leitura",icon:"📜",intro:"Vamos aprender as sete notas, encontrar seu lugar na pauta e acompanhar a pulsação.",phases:[2,3]},
+    {title:"Ritmos e compassos",icon:"🥁",intro:"Vamos sentir as batidas, brincar com ritmos, síncopas e notas que duram mais.",phases:[4,10,11,12,13]},
+    {title:"Escalas e andamento",icon:"🎹",intro:"Vamos descobrir os passos entre notas e passear por músicas lentas e rápidas.",phases:[5,6,7,14]},
+    {title:"Repetição e expressão",icon:"🎚️",intro:"Vamos reconhecer repetições e tocar com expressão até o final da aventura.",phases:[8,9,15]}];
   var SUMMARY=[
     ["Música, som e notas","Música expressa sentimentos com sons. O som tem timbre, duração, altura e intensidade. Melodia, harmonia e ritmo são elementos musicais; notas e claves ajudam a escrever música."],
     ["Figuras e compasso","Figuras representam sons e pausas representam silêncio. Cada figura tem uma duração. O compasso organiza tempos, e a pulsação marca batidas regulares."],
@@ -98,7 +142,7 @@
   function person(){return typeof P==="function"?P():null}
   function name(){var p=person();return p&&p.name?p.name:"amiguinho"}
   function mascotName(){var p=person();return p&&CO[p.co]?CO[p.co].n:"seu bichinho"}
-  function ensureProgress(p){if(!p.prog||typeof p.prog!=="object")p.prog={};for(var i=0;i<10;i++)if(typeof p.prog[i]!=="number")p.prog[i]=0}
+  function ensureProgress(p){if(!p.prog||typeof p.prog!=="object")p.prog={};for(var i=0;i<16;i++)if(typeof p.prog[i]!=="number")p.prog[i]=0}
   function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function speak(text){try{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=.94;u.pitch=1.04;u.volume=1;var voice=typeof msaBestPortugueseVoice==="function"?msaBestPortugueseVoice():null;if(voice)u.voice=voice;window.speechSynthesis.speak(u)}catch(e){}}
   function shell(title,back,content){return'<main class="screen"><div class="top"><button class="back" onclick="'+back+'">⬅ Voltar</button><span class="pill">'+title+'</span></div>'+content+'</main>'}
@@ -129,17 +173,19 @@
     app.innerHTML='<h1 class="sr-only">Aventura Musical MSA Kids</h1><div class="map-home">'+s+'<button class="map-summary" aria-label="Abrir o resumo do MSA" onclick="res()">📚 Resumo do MSA</button></div>';speak("Olá, "+name()+"! "+mascotName()+" está com você. Escolha um mundo musical. Para ver o resumo, toque no botão roxo que fica abaixo do mapa.");
   }
   function welcomeVoice(){speak("Olá, "+name()+"! Eu sou a Professora Coruja. "+mascotName()+" vai brincar com você. Escolha um dos cinco mundos, toque no botão Resumo para abrir o material, ou comece pela primeira fase.")}
-  function zone(i){var z=ZONES[i];if(!z)return home();var html='<div class="center"><div style="font-size:3.5rem">'+z.icon+'</div><h1 class="game-title">'+esc(z.title)+'</h1></div>'+petBubble(z.intro+' '+name()+', escolha um dos dois caminhos.');html+='<div class="zone-grid">';
+  function zone(i){var z=ZONES[i];if(!z)return home();var html='<div class="center"><div style="font-size:3.5rem">'+z.icon+'</div><h1 class="game-title">'+esc(z.title)+'</h1></div>'+petBubble(z.intro+' '+name()+', escolha uma fase para brincar.');html+='<div class="zone-grid">';
     z.phases.forEach(function(id){var l=PHASES[id];html+='<button class="phase-card" onclick="lesson('+id+')"><span class="phase-emoji">'+l.icon+'</span><span>Fase '+(id+1)+'</span><strong>'+esc(l.title)+'</strong><span class="phase-small">'+stars(scoreStars(id))+'</span></button>'});
     html+='</div><button class="big sun" onclick="res()">📚 Abrir o resumo</button>';
     app.innerHTML=shell("Mundo "+(i+1),"home()",html);speak(z.intro+" Toque em uma fase para ouvir a explicação.");
   }
+  function phaseZone(i){if(i<2)return 0;if(i<4)return 1;if(i===4||(i>=10&&i<=13))return 2;if((i>=5&&i<=7)||i===14)return 3;return 4}
+  function notesTeachMarkup(){var names=["Dó","Ré","Mi","Fá","Sol","Lá","Si","Dó"],colors=["#ff766a","#ff8d55","#f2ad45","#5aa866","#3c8dce","#7963c8","#a65eae","#ff766a"],ys=[95,87.5,80,72.5,65,57.5,50,42.5],svg='<svg viewBox="0 0 360 124" role="img" aria-label="Clave de Sol e notas Dó, Ré, Mi, Fá, Sol, Lá, Si e o Dó seguinte subindo na pauta">';[20,35,50,65,80].forEach(function(y){svg+='<line x1="24" y1="'+y+'" x2="356" y2="'+y+'" stroke="#9278b5" stroke-width="1.6"/>'});svg+='<text x="2" y="79" fill="#7653a8" font-size="43" font-family="serif">𝄞</text>';names.forEach(function(n,j){var x=42+j*43.5,y=ys[j];if(j===0||j===7)svg+='<line x1="'+(x-7)+'" y1="'+y+'" x2="'+(x+7)+'" y2="'+y+'" stroke="#9278b5" stroke-width="1.5"/>';svg+='<ellipse cx="'+x+'" cy="'+y+'" rx="5.4" ry="3.8" fill="'+colors[j]+'" stroke="#523979" stroke-width=".8"/><text x="'+x+'" y="116" text-anchor="middle" fill="'+colors[j]+'" font-size="10.5" font-weight="800">'+n+'</text>'});svg+='</svg>';return'<section class="notes-theory" aria-label="Aprenda as notas musicais"><h2>Vamos subir a escadinha!</h2><p>As notas seguem nesta ordem:</p><div class="note-ladder">'+names.slice(0,7).map(function(n,i){return'<span style="--note-color:'+colors[i]+';transform:translateY(-'+(i*3)+'px)"><b>'+n+'</b></span>'}).join('')+'<span class="note-octave" style="--note-color:'+colors[7]+';transform:translateY(-24px)"><b>Dó</b><small>recomeça</small></span></div><p><b>Dó – Ré – Mi – Fá – Sol – Lá – Si.</b> Depois do Si, vem outro Dó: o ciclo se repete mais agudo. Descendo, os sons ficam mais graves.</p><h3>Onde ficam na pauta?</h3><p>A pauta tem <b>cinco linhas e quatro espaços</b>. Contamos de baixo para cima. A clave de Sol dá a chave para dar nome às notas.</p><div class="note-staff">'+svg+'</div><p class="note-caption">Cada passo sobe para uma posição vizinha: linha, espaço, linha, espaço.</p></section>'}
   function lesson(i){var l=PHASES[i],p=person();if(!l||!p){home();return}ensureProgress(p);
     var intro=l.intro+" Toque nos desenhos para ouvir cada exemplo. Quando quiser, toque em Vamos jogar.";
-    var html='<div class="center"><div style="font-size:3.2rem">'+l.icon+'</div><h1 class="game-title">Fase '+(i+1)+': '+esc(l.title)+'</h1><p class="phase-progress">'+esc(l.sub)+'　'+stars(scoreStars(i))+'</p></div>'+petBubble(intro)+'<div class="game-options">';
-    l.items.forEach(function(a,k){html+='<button class="game-option" id="sample'+k+'" aria-label="Ouvir '+esc(a.n)+'" onclick="hear('+i+','+k+')"><span class="option-art">'+a.e+'</span><span>'+esc(a.n)+'</span><small class="phase-small">🔊 ouvir</small></button>'});
+    var html='<div class="center"><div style="font-size:3.2rem">'+l.icon+'</div><h1 class="game-title">Fase '+(i+1)+': '+esc(l.title)+'</h1><p class="phase-progress">'+esc(l.sub)+'　'+stars(scoreStars(i))+'</p></div>'+petBubble(intro)+(i===10?notesTeachMarkup():'')+'<div class="game-options">';
+    l.items.forEach(function(a,k){html+='<button class="game-option '+(i===10?'notes-example':'')+'" id="sample'+k+'" aria-label="Ouvir '+esc(a.n)+'" onclick="hear('+i+','+k+')"><span class="option-art">'+a.e+'</span><span>'+esc(a.n)+'</span><small class="phase-small">🔊 ouvir</small></button>'});
     html+='</div><button class="big sun" onclick="speak(PHASES['+i+'].intro+\' Vamos jogar!\')">🔊 Ouvir a professora</button><button class="big" onclick="game('+i+')">Vamos jogar! ▶</button><button class="big sun" onclick="res()">📚 Resumo do MSA</button>';
-    app.innerHTML=shell("Fase "+(i+1),"zone("+Math.floor(i/2)+")",html);speak(l.intro+" "+name()+", toque nos desenhos para escutar. Depois toque em Vamos jogar.");
+    app.innerHTML=shell("Fase "+(i+1),"zone("+phaseZone(i)+")",html);if(i===10){document.querySelectorAll('.notes-example').forEach(function(b){b.disabled=true});var unlock=function(){document.querySelectorAll('.notes-example').forEach(function(b){b.disabled=false})};speak(intro+" "+name()+", agora você pode tocar nas notas e escutar.",unlock);scheduleMsaAudio(unlock,25000)}else speak(intro+" "+name()+", toque nos desenhos para escutar. Depois toque em Vamos jogar.");
   }
   function hear(i,k){var a=PHASES[i]&&PHASES[i].items[k];if(!a)return;var el=document.getElementById("sample"+k);if(el){el.classList.remove("bounce");void el.offsetWidth;el.classList.add("bounce")}playExample(a.s);speak(a.v)}
   function game(i){var l=PHASES[i];if(!l)return;var total=Math.min(10,l.items.length);G={i:i,answers:shuffled(l.items.map(function(_,k){return k})).slice(0,total),round:0,total:total,errors:0,locked:false,active:true,canAnswer:false,audioToken:0};round()}
@@ -148,7 +194,7 @@
   var speechToken=0;
   function speak(text,after){var token=++speechToken;try{if(!("speechSynthesis" in window)){if(after)after();return}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=.94;u.pitch=1.04;u.volume=1;var voice=typeof msaBestPortugueseVoice==="function"?msaBestPortugueseVoice():null;if(voice)u.voice=voice;if(after)u.onend=function(){if(token===speechToken)after()};window.speechSynthesis.speak(u)}catch(e){if(after)after()}}
   window.cancelMsaVoice=function(){speechToken++};
-  window.onMsaAudioStopped=function(){if(G&&G.active){G.canAnswer=true;setAnswerButtons(true)}};
+  window.onMsaAudioStopped=function(){if(G&&G.active){G.canAnswer=true;setAnswerButtons(true)}document.querySelectorAll('.notes-example').forEach(function(b){b.disabled=false})};
   function leaveGame(){if(G)G.active=false;lesson(G?G.i:0)}
   function round(){if(!G||!G.active)return;var l=PHASES[G.i],correct=G.answers[G.round],choiceCount=Math.min(4,l.items.length),distractors=shuffled(l.items.map(function(_,k){return k}).filter(function(k){return k!==correct})).slice(0,choiceCount-1),options=shuffled(distractors.concat(correct));var html='<div class="dots" aria-label="Pergunta '+(G.round+1)+' de '+G.total+'">';for(var n=0;n<G.total;n++){var dotState=n<G.round?"ok":(n===G.round?"on":"off");html+="<i class="+dotState+"></i>";}html+='</div>'+petBubble("Ouça a professora e o exemplo musical. Depois, toque no desenho que combina.")+'<div class="center"><h1 class="game-title">'+esc(l.question)+'</h1><button id="ls" class="listen round-listen" aria-label="Ouvir o som novamente" onclick="replay()">🔊</button><p class="answer-hint" aria-live="polite">A professora fala primeiro; depois o som toca.</p></div><div class="game-options">';
     options.forEach(function(k){var a=l.items[k];html+='<button class="game-option answer-choice" id="ch'+k+'" aria-label="'+esc(a.n)+'" onclick="pick('+k+')" disabled><span class="option-art">'+a.e+'</span><span>'+esc(a.n)+'</span></button>'});
@@ -158,8 +204,17 @@
   }
   function replay(){if(!G||!G.active)return;speechToken++;try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}var roundIndex=G.round,token=++G.audioToken,l=PHASES[G.i],a=l.items[G.answers[roundIndex]],b=document.getElementById("ls");G.canAnswer=false;setAnswerButtons(false);playExample(a.s);if(b){b.classList.add("play");setTimeout(function(){b.classList.remove("play")},Math.min(2200,soundLength(a.s)))}scheduleMsaAudio(function(){if(!G||!G.active||G.round!==roundIndex||G.audioToken!==token)return;G.canAnswer=true;setAnswerButtons(true);var hint=document.querySelector(".answer-hint");if(hint)hint.textContent="Sua vez! Toque no desenho que combina."},soundLength(a.s)+180)}
   function pick(k){if(!G||!G.active||G.locked||!G.canAnswer)return;var el=document.getElementById("ch"+k);if(k===G.answers[G.round]){G.locked=true;G.canAnswer=false;setAnswerButtons(false);if(el)el.classList.add("right","bounce");if(typeof confetti==="function")confetti();var index=G.round;G.round++;var ref=G;speak(["Muito bem!","Isso mesmo!","Você conseguiu!","Que ouvido musical!"][index]+" "+PHASES[ref.i].items[k].n+"!",function(){setTimeout(function(){if(G!==ref||!ref.active)return;ref.round>=ref.total?done():round()},280)})}else{G.errors++;G.canAnswer=false;setAnswerButtons(false);if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}var ref=G;speak("Quase, "+name()+"! Vamos ouvir mais uma vez. "+mascotName()+" está torcendo por você.",function(){if(G===ref&&ref.active)replay()})}}
-  function done(){if(!G||!G.active)return;G.active=false;var p=person(),i=G.i,l=PHASES[i],earned=G.errors===0?3:(G.errors<3?2:1);ensureProgress(p);if(earned>p.prog[i])p.prog[i]=earned;save();var html='<div class="center" style="padding:24px 4px">'+kid(p,118,"dance")+'<h1>Você conseguiu, '+esc(p.name)+'!</h1><div class="stars-big">'+stars(earned)+'</div><p>'+esc(l.title)+' concluída!</p></div><button class="big" onclick="lesson('+((i+1)%10)+')">Próxima fase ▶</button><button class="big sun" onclick="game('+i+')">Jogar de novo ↻</button><button class="big sun" onclick="res()">📚 Abrir o resumo</button>';
-    app.innerHTML=shell("Muito bem!","zone("+Math.floor(i/2)+")",html);if(typeof confetti==="function")confetti();speak("Parabéns, "+p.name+"! Você e "+mascotName()+" terminaram a fase "+(i+1)+" e ganharam "+earned+" estrelas!" )}
+  function done(){
+    if(!G||!G.active)return;
+    G.active=false;
+    var p=person(),i=G.i,l=PHASES[i],earned=G.errors===0?3:(G.errors<3?2:1);
+    ensureProgress(p);if(earned>p.prog[i])p.prog[i]=earned;save();
+    var next=i+1<PHASES.length?'<button class="big" onclick="lesson('+(i+1)+')">Próxima fase '+(i+2)+' ▶</button>':'<button class="big" onclick="home()">Concluir aventura e voltar ao mapa 🎉</button>';
+    var html='<div class="center" style="padding:24px 4px">'+kid(p,118,"dance")+'<h1>Você conseguiu, '+esc(p.name)+'!</h1><div class="stars-big">'+stars(earned)+'</div><p>Fase '+(i+1)+': '+esc(l.title)+' concluída!</p></div>'+next+'<button class="big sun" onclick="game('+i+')">Jogar de novo ↻</button><button class="big sun" onclick="res()">📚 Abrir o resumo</button>';
+    app.innerHTML=shell("Muito bem!","zone("+phaseZone(i)+")",html);
+    if(typeof confetti==="function")confetti();
+    speak("Parabéns, "+p.name+"! Você e "+mascotName()+" terminaram a fase "+(i+1)+" e ganharam "+earned+" estrelas!");
+  }
   function res(){if(!person()){start();return}curSummary=0;drawSummary(true)}
   function drawSummary(announce){var info=SUMMARY[curSummary],num=String(curSummary+1).padStart(2,"0"),img="./assets/resumo-"+num+".jpg";var html='<div class="center"><div style="font-size:2rem">📚</div><h1 class="game-title">Resumo MSA · Fase '+(curSummary+1)+'</h1><p class="summary-help">'+esc(info[0])+' · Professora Coruja explica em voz alta</p></div>'+petBubble(info[1])+'<img class="read-summary" src="'+img+'" alt="Página ilustrada do resumo MSA, fase '+(curSummary+1)+', sobre '+esc(info[0])+'" onerror="this.alt=\'Página do resumo não carregou.\';this.src=\'./assets/resumo-01.jpg\'"> <div class="summary-controls"><button class="pb" aria-label="Página anterior" onclick="summaryMove(-1)">◀ Anterior</button><span class="summary-page">'+(curSummary+1)+' / 16</span><button class="pb" aria-label="Próxima página" onclick="summaryMove(1)">Próxima ▶</button></div><button class="big sun" onclick="summarySpeak()">🔊 Ouvir resumo</button><button class="big" onclick="home()">Voltar ao mapa 🎮</button>';
     app.innerHTML=shell("Resumo do MSA","home()",html);if(announce)speak("Este é o resumo do MSA. "+name()+", vou explicar a página. "+info[1]+" Toque em Próxima para continuar.");}
