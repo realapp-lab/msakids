@@ -100,7 +100,7 @@
   function mascotName(){var p=person();return p&&CO[p.co]?CO[p.co].n:"seu bichinho"}
   function ensureProgress(p){if(!p.prog||typeof p.prog!=="object")p.prog={};for(var i=0;i<10;i++)if(typeof p.prog[i]!=="number")p.prog[i]=0}
   function esc(s){return String(s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  function speak(text){try{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=.82;u.pitch=1.16;u.volume=1;var voices=window.speechSynthesis.getVoices();var voice=voices.find(function(v){return v.lang&&v.lang.toLowerCase()==="pt-br"})||voices.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf("pt")===0});if(voice)u.voice=voice;window.speechSynthesis.speak(u)}catch(e){}}
+  function speak(text){try{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=.94;u.pitch=1.04;u.volume=1;var voice=typeof msaBestPortugueseVoice==="function"?msaBestPortugueseVoice():null;if(voice)u.voice=voice;window.speechSynthesis.speak(u)}catch(e){}}
   function shell(title,back,content){return'<main class="screen"><div class="top"><button class="back" onclick="'+back+'">⬅ Voltar</button><span class="pill">'+title+'</span></div>'+content+'</main>'}
   function petBubble(text){var p=person();return'<div class="teacher-card">'+(p?kid(p,68):'<span style="font-size:50px">🦉</span>')+'<div class="speech">'+esc(text)+'<br><span class="speaker-label">🦉 Professora Coruja fala</span></div></div>'}
   function scoreStars(i){var p=person();return p&&p.prog?Number(p.prog[i]||0):0}
