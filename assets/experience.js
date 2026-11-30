@@ -121,11 +121,10 @@
     s+='<button class="close-game" aria-label="Fechar e voltar à tela de login" title="Fechar" onclick="closeGame()">×</button>';
     s+='<button class="hit" style="left:5%;top:1%;width:23%;height:6.3%" aria-label="Trocar login" title="Trocar login" onclick="loginScreen()"></button>';
     s+='<button class="hit" style="left:69%;top:1%;width:28%;height:6.3%" aria-label="Ouvir as instruções" onclick="welcomeVoice()"></button>';
-    s+='<button class="map-summary" aria-label="Resumo do MSA" onclick="res()">📚 Resumo</button>';
     var rows=[43.3,53.4,63.2,72.6,82.4];
     ZONES.forEach(function(z,i){s+='<button class="hit" style="left:16%;top:'+rows[i]+'%;width:71%;height:9.2%" aria-label="Abrir mundo '+esc(z.title)+'" onclick="zone('+i+')"></button>'});
     s+='<button class="hit" style="left:27%;top:91.2%;width:47%;height:8%" aria-label="Começar pela fase um" onclick="lesson(0)"></button></div>';
-    app.innerHTML='<h1 class="sr-only">Aventura Musical MSA Kids</h1>'+s;speak("Olá, "+name()+"! "+mascotName()+" está com você. Escolha um mundo musical. Para ver o resumo, toque no botão roxo Resumo, lá em cima.");
+    app.innerHTML='<h1 class="sr-only">Aventura Musical MSA Kids</h1>'+s+'<button class="map-summary" aria-label="Abrir o resumo do MSA" onclick="res()">📚 Resumo do MSA</button>';speak("Olá, "+name()+"! "+mascotName()+" está com você. Escolha um mundo musical. Para ver o resumo, toque no botão roxo que fica abaixo do mapa.");
   }
   function welcomeVoice(){speak("Olá, "+name()+"! Eu sou a Professora Coruja. "+mascotName()+" vai brincar com você. Escolha um dos cinco mundos, toque no botão Resumo para abrir o material, ou comece pela primeira fase.")}
   function zone(i){var z=ZONES[i];if(!z)return home();var html='<div class="center"><div style="font-size:3.5rem">'+z.icon+'</div><h1 class="game-title">'+esc(z.title)+'</h1></div>'+petBubble(z.intro+' '+name()+', escolha um dos dois caminhos.');html+='<div class="zone-grid">';

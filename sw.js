@@ -1,6 +1,6 @@
-const CACHE="msa-kids-v3";
+const CACHE="msa-kids-v5";
 const SUMMARY=Array.from({length:16},(_,i)=>`./assets/resumo-${String(i+1).padStart(2,"0")}.jpg`);
-const CORE=["./","./index.html","./manifest.json","./assets/onboarding.png","./assets/home.png","./assets/icon.svg","./assets/experience.css","./assets/experience.js",...SUMMARY];
+const CORE=["./","./index.html","./manifest.json","./assets/onboarding.png","./assets/home.png","./assets/icon.svg","./assets/experience.css","./assets/experience.js","./assets/continuity.js",...SUMMARY];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
