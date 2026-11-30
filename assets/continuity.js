@@ -7,17 +7,17 @@
     var voices=window.speechSynthesis.getVoices()||[];
     var ranked=voices.map(function(v){
       var lang=(v.lang||"").toLowerCase(),name=(v.name||"").toLowerCase(),score=0;
-      if(lang==="pt-br")score+=100;else if(lang.indexOf("pt")===0)score+=55;else return null;
-      if(/natural|neural|premium|enhanced|google|microsoft|francisca|luciana|fernanda|camila|brasil/.test(name))score+=24;
-      if(/compact|default|espeak/.test(name))score-=20;
-      if(v.localService===false)score+=3;
+      if(lang==="pt-br")score+=120;else if(lang.indexOf("pt")===0)score+=45;else return null;
+      if(/natural|neural|premium|enhanced|online/.test(name))score+=45;if(/google|microsoft|francisca|luciana|fernanda|camila|brasil/.test(name))score+=12;
+      if(/compact|legacy|default|espeak|robotic/.test(name))score-=50;
+      if(v.localService===false)score+=5;
       return{voice:v,score:score};
     }).filter(Boolean).sort(function(a,b){return b.score-a.score;});
     return ranked.length?ranked[0].voice:null;
   }
   if(NativeUtterance){
     window.SpeechSynthesisUtterance=function(text){
-      var u=new NativeUtterance(text);u.lang="pt-BR";u.rate=.94;u.pitch=1.04;u.volume=1;
+      var u=new NativeUtterance(text);u.lang="pt-BR";u.rate=.97;u.pitch=1.02;u.volume=1;
       var v=selectPortugueseVoice();if(v)u.voice=v;
       return u;
     };
@@ -25,20 +25,26 @@
   }
   if(window.speechSynthesis&&typeof window.speechSynthesis.speak==="function"){
     var nativeSpeak=window.speechSynthesis.speak.bind(window.speechSynthesis);
-    window.speechSynthesis.speak=function(u){u.lang="pt-BR";u.rate=.94;u.pitch=1.04;u.volume=1;var v=selectPortugueseVoice();if(v)u.voice=v;return nativeSpeak(u);};
+    window.speechSynthesis.speak=function(u){u.lang="pt-BR";u.rate=.97;u.pitch=1.02;u.volume=1;var v=selectPortugueseVoice();if(v)u.voice=v;return nativeSpeak(u);};
   }
   function speak(text,after){
-    var token=++speechToken;
+    var token=++speechToken,attempts=0;
     try{
       if(!window.speechSynthesis||!NativeUtterance){if(after)after();return;}
       window.speechSynthesis.cancel();
-      var u=new window.SpeechSynthesisUtterance(text),finished=false;
-      var voice=selectPortugueseVoice();if(voice)u.voice=voice;
-      function done(){if(finished||token!==speechToken)return;finished=true;if(after)after();}
-      u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);
+      function begin(){
+        if(token!==speechToken)return;
+        var voice=selectPortugueseVoice();
+        if(!voice&&attempts<7){attempts++;setTimeout(begin,120);return;}
+        var u=new NativeUtterance(String(text||"")),finished=false;
+        u.lang="pt-BR";u.rate=.97;u.pitch=1.02;u.volume=1;if(voice)u.voice=voice;
+        function done(){if(finished||token!==speechToken)return;finished=true;if(after)after();}
+        u.onend=done;u.onerror=done;nativeSpeak(u);
+      }
+      begin();
     }catch(e){if(after)after();}
   }
-  window.say=speak;window.speak=speak;
+  window.MSA_NATURAL_SPEAK=speak;window.say=speak;window.speak=speak;
 
   function current(){return typeof window.P==="function"?window.P():null;}
   function escaped(s){return String(s||"").replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});}

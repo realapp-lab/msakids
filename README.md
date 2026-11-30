@@ -29,9 +29,9 @@ Os caminhos dos recursos são relativos, então funcionam também no endereço d
 
 - Telas de entrada ilustradas, campo de nome, câmera/galeria e seleção de seis mascotes.
 - Resumo com 16 páginas ilustradas e explicações faladas.
-- Dez fases musicais com atividades de escuta, áudio e instruções em português.
+- Dezesseis fases musicais com atividades de escuta, áudio e instruções em português.
 - O mascote escolhido acompanha a criança nas telas e mensagens de voz.
-- O navegador/dispositivo fornece a voz em português; disponibilidade e timbre variam por aparelho. É necessário tocar na tela antes de o navegador liberar áudio.
+- A fala seleciona automaticamente a melhor voz em português disponível no aparelho e usa velocidade e entonação mais próximas da conversa. A naturalidade ainda varia conforme o navegador e as vozes instaladas; é necessário tocar na tela antes de o navegador liberar áudio.
 - A tela de entrada permite escolher novamente o perfil da criança; nome, mascote, estrelas e última fase ficam salvos localmente no navegador para retomar a aventura no mesmo aparelho.
 - O resumo identifica a criança e o mascote, e as explicações são narradas antes dos exemplos sonoros. A voz depende das vozes em português disponíveis no aparelho; não há sincronização entre aparelhos ou contas.
 
