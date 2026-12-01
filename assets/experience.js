@@ -1,5 +1,16 @@
 /* Conteúdo MSA Kids: dezesseis fases, resumo ilustrado e orientação falada em cada tela. */
 (function(){
+  function musicalMark(kind){
+    var art={
+      note:'<svg class="accidental-mark mark-note" viewBox="0 0 64 72" aria-hidden="true"><path d="M39 14v40" fill="none" stroke="#a92c5c" stroke-width="7" stroke-linecap="round"/><ellipse cx="28" cy="55" rx="12" ry="8" transform="rotate(-24 28 55)" fill="#ff6f9f" stroke="#a92c5c" stroke-width="3"/><path d="M40 15c8-2 14 0 17 5" fill="none" stroke="#ffd2df" stroke-width="2.5" stroke-linecap="round"/></svg>',
+      tie:'<svg class="music-tie-mark" viewBox="0 0 180 104" aria-hidden="true"><defs><linearGradient id="tiePaper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#fff4dc"/></linearGradient><filter id="tieShadow" x="-10%" y="-10%" width="125%" height="135%"><feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#573f69" flood-opacity=".2"/></filter></defs><rect x="2" y="5" width="176" height="94" rx="15" fill="url(#tiePaper)" stroke="#e8d7b9" stroke-width="2"/><g stroke="#354151" stroke-width="1.6" opacity=".78"><path d="M20 26h146M20 39h146M20 52h146M20 65h146M20 78h146"/></g><text x="5" y="76" fill="#202733" font-family="serif" font-size="57" font-weight="700">𝄞</text><g fill="#202733" stroke="#202733" stroke-linecap="round"><ellipse cx="72" cy="65" rx="8.5" ry="6.4" transform="rotate(-22 72 65)"/><ellipse cx="126" cy="65" rx="8.5" ry="6.4" transform="rotate(-22 126 65)"/><path d="M80 63V24h3v39zM134 63V24h3v39z"/></g><path d="M66 72Q99 101 132 72" fill="none" stroke="#202733" stroke-width="3.3" stroke-linecap="round"/><path d="M70 74Q99 96 128 74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/></svg>',
+      augmentation:'<svg class="music-augmentation-mark" viewBox="0 0 100 100" role="img" aria-label="Nota com ponto de aumento"><defs><linearGradient id="augStem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34416f"/><stop offset="1" stop-color="#161d3d"/></linearGradient><linearGradient id="augHead" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#47578a"/><stop offset="1" stop-color="#161d3d"/></linearGradient><radialGradient id="augDot" cx=".3" cy=".22" r=".8"><stop stop-color="#ff827f"/><stop offset=".58" stop-color="#ff4656"/><stop offset="1" stop-color="#d92143"/></radialGradient><filter id="augShadow" x="-30%" y="-25%" width="170%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#292246" flood-opacity=".22"/></filter></defs><g filter="url(#augShadow)"><path d="M63 15v52" fill="none" stroke="url(#augStem)" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="49" cy="70" rx="15" ry="10.5" transform="rotate(-24 49 70)" fill="url(#augHead)"/><ellipse cx="45" cy="66.5" rx="5.2" ry="2.4" transform="rotate(-24 45 66.5)" fill="#aab8e5" opacity=".52"/><circle cx="80" cy="62" r="7.5" fill="url(#augDot)"/><ellipse cx="77.5" cy="59.5" rx="2.4" ry="1.6" transform="rotate(-25 77.5 59.5)" fill="#fff" opacity=".88"/></g></svg>',
+      sharp:'<svg class="accidental-mark" viewBox="0 0 64 72" aria-hidden="true"><g fill="none" stroke="#18579a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".22" transform="translate(2 2)"><path d="M24 10 20 60M44 10 40 60M13 29 52 22M11 49 50 42"/></g><g fill="none" stroke="#1686e8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10 20 60M44 10 40 60M13 29 52 22M11 49 50 42"/></g></svg>',
+      flat:'<svg class="accidental-mark" viewBox="0 0 64 72" aria-hidden="true"><path d="M24 11v50" fill="none" stroke="#7441ac" stroke-width="10" stroke-linecap="round" opacity=".22" transform="translate(2 2)"/><path d="M24 11v50M25 37c13-11 24-4 20 7-3 9-12 14-21 8" fill="none" stroke="#a45ce0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 42c7-5 12-3 11 2" fill="none" stroke="#ead8ff" stroke-width="2.5" stroke-linecap="round"/></svg>',
+      natural:'<svg class="accidental-mark" viewBox="0 0 64 72" aria-hidden="true"><g fill="none" stroke="#24745c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".22" transform="translate(2 2)"><path d="M22 10v49M44 14v48M22 39l22-9M22 58l22-10"/></g><g fill="none" stroke="#25a879" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v49M44 14v48M22 39l22-9M22 58l22-10"/></g><path d="M26 36l13-5" fill="none" stroke="#c8f5e2" stroke-width="2.5" stroke-linecap="round"/></svg>'
+    };return art[kind]||"";
+  }
+  function intervalMark(kind){return '<span class="interval-mark interval-'+kind+'" aria-hidden="true"><img src="./assets/interval-icon.png" alt=""></span>';}
   var tone=function(f,d,g,w){return{f:f,d:d,g:g||.2,w:w||"sine",dec:1}};
   var seq=function(fs,step,d,g){return fs.map(function(f,i){return{f:f,at:i*step,d:d,g:g||.2,w:"triangle",dec:1}})};
   var PHASES=[
@@ -31,8 +42,8 @@
       {n:"Metrônomo",e:"⏱️",tag:"PULSO REGULAR",v:"O metrônomo marca batidas regulares.",s:[0,.5,1,1.5].map(function(t){return{f:880,at:t,d:.1,g:.24,w:"sine",dec:1}})}
     ]},
     {title:"Ligaduras, intervalos e compassos",icon:"🐸",sub:"Notas que se unem e saltos musicais",intro:"A ligadura de valor junta notas iguais para prolongar o som. O ponto de aumento deixa a nota mais comprida. Um intervalo é o salto de uma nota até outra. Vamos ouvir os saltos!",question:"Escute o salto musical e escolha a imagem que combina.",items:[
-      {n:"Ligadura",e:"🌈",tag:"SOM UNIDO",v:"A ligadura une notas e pode prolongar o som.",s:seq([392,392],.02,.78,.22)},
-      {n:"Ponto de aumento",e:"✨",tag:"DURA MAIS",v:"O pontinho aumenta a duração da nota.",s:tone(523,1.05,.2)},
+      {n:"Ligadura",e:musicalMark("tie"),tag:"SOM UNIDO",v:"A ligadura une notas e pode prolongar o som.",s:seq([392,392],.02,.78,.22)},
+      {n:"Ponto de aumento",e:musicalMark("augmentation"),tag:"DURA MAIS",v:"O pontinho aumenta a duração da nota.",s:tone(523,1.05,.2)},
       {n:"Salto pequeno",e:"🐸",tag:"INTERVALO CURTO",v:"Um intervalo pequeno é um salto curto entre notas.",s:seq([392,440],.24,.3,.2)},
       {n:"Salto grande",e:"🦘",tag:"INTERVALO MAIOR",v:"Um intervalo maior é um salto mais largo entre notas.",s:seq([262,523],.3,.35,.2)},
       {n:"Compasso",e:"🚂",tag:"GRUPO DE TEMPOS",v:"O compasso organiza os tempos da música.",s:[0,.35,.7].map(function(t){return{f:180,at:t,d:.15,g:.28,w:"triangle",dec:1}})}
@@ -44,10 +55,10 @@
       {n:"Pausa",e:"🤫",tag:"RESPIRAÇÃO",v:"A pausa é um momento de silêncio na música.",s:{f:440,d:.55,g:0}}
     ]},
     {title:"Tons, semitons e escalas",icon:"🎹",sub:"Teclas, sustenido e bemol",intro:"No teclado, algumas notas ficam pertinho: é um semitom. Um tom é um passo maior. O sustenido sobe a nota; o bemol desce. Vamos passear pelas teclas!",question:"Escute a nota. Qual tecla ou sequência parece com ela?",items:[
-      {n:"Tom",e:"↔️",tag:"PASSO MAIOR",v:"Um tom é um passo musical maior.",s:seq([262,294],.28,.35,.2)},
-      {n:"Semitom",e:"👣",tag:"PASSO PEQUENO",v:"Um semitom é o menor passo entre teclas vizinhas.",s:seq([262,277],.28,.35,.2)},
-      {n:"Sustenido",e:"⬆️",tag:"SOBE A NOTA",v:"O sustenido deixa a nota um pouquinho mais aguda.",s:tone(554,.45,.2)},
-      {n:"Bemol",e:"⬇️",tag:"DESCE A NOTA",v:"O bemol deixa a nota um pouquinho mais grave.",s:tone(494,.45,.2)},
+      {n:"Tom",e:intervalMark("tone"),tag:"PASSO MAIOR",v:"Um tom é um passo musical maior.",s:seq([262,294],.28,.35,.2)},
+      {n:"Semitom",e:intervalMark("semitone"),tag:"PASSO PEQUENO",v:"Um semitom é o menor passo entre teclas vizinhas.",s:seq([262,277],.28,.35,.2)},
+      {n:"Sustenido",e:musicalMark("sharp"),tag:"SOBE A NOTA",v:"O sustenido deixa a nota um pouquinho mais aguda.",s:tone(554,.45,.2)},
+      {n:"Bemol",e:musicalMark("flat"),tag:"DESCE A NOTA",v:"O bemol deixa a nota um pouquinho mais grave.",s:tone(494,.45,.2)},
       {n:"Escala",e:"🌈",tag:"NOTAS EM ORDEM",v:"A escala é uma sequência de notas em ordem.",s:seq([262,294,330,349,392],.18,.2,.18)}
     ]},
     {title:"Armadura e compassos grandes",icon:"🎼",sub:"Nove e doze tempos",intro:"A armadura de clave mostra alterações que valem para a música. Há compassos com grupos diferentes de tempos, como nove e doze. Vamos ouvir os grupos de batidas!",question:"Conte as batidas. Qual grupo musical combina com o som?",items:[
@@ -57,10 +68,10 @@
       {n:"Solfejo",e:"🙌",tag:"MOVIMENTO DA MÚSICA",v:"O movimento do solfejo ajuda a acompanhar os tempos.",s:[262,330,392,330].map(function(f,i){return{f:f,at:i*.24,d:.2,g:.2,w:"sine",dec:1}})}
     ]},
     {title:"Tonalidade e acidentes",icon:"🎨",sub:"Notas alteradas e bequadro",intro:"A tonalidade ajuda a organizar as notas da música. Sustenido sobe, bemol desce, e bequadro desfaz essas alterações. Vamos ouvir como uma nota muda!",question:"Ouça a nota. Qual sinal ou tonalidade combina com ela?",items:[
-      {n:"Nota natural",e:"⚪",tag:"SEM ALTERAÇÃO",v:"A nota natural está sem sustenido nem bemol.",s:tone(523,.42,.2)},
-      {n:"Sustenido",e:"⬆️",tag:"NOTA MAIS ALTA",v:"O sustenido sobe a nota em um semitom.",s:tone(554,.42,.2)},
-      {n:"Bemol",e:"⬇️",tag:"NOTA MAIS BAIXA",v:"O bemol abaixa a nota em um semitom.",s:tone(494,.42,.2)},
-      {n:"Bequadro",e:"↔️",tag:"VOLTA AO NATURAL",v:"O bequadro cancela o sustenido ou o bemol.",s:seq([554,523],.3,.32,.2)},
+      {n:"Nota natural",e:musicalMark("note"),tag:"SEM ALTERAÇÃO",v:"A nota natural está sem sustenido nem bemol.",s:tone(523,.42,.2)},
+      {n:"Sustenido",e:musicalMark("sharp"),tag:"NOTA MAIS ALTA",v:"O sustenido sobe a nota em um semitom.",s:tone(554,.42,.2)},
+      {n:"Bemol",e:musicalMark("flat"),tag:"NOTA MAIS BAIXA",v:"O bemol abaixa a nota em um semitom.",s:tone(494,.42,.2)},
+      {n:"Bequadro",e:musicalMark("natural"),tag:"VOLTA AO NATURAL",v:"O bequadro cancela o sustenido ou o bemol.",s:seq([554,523],.3,.32,.2)},
       {n:"Tonalidade",e:"🏠",tag:"CASA DA MÚSICA",v:"A tonalidade é como a casa das notas da música.",s:seq([262,330,392,523],.22,.24,.17)}
     ]},
     {title:"Ritornello e repetição",icon:"🔁",sub:"Caminho de ida e volta",intro:"O ritornello é um sinal que mostra que um trecho da música deve ser repetido. Vamos escutar um pedacinho e depois ouvi-lo de novo!",question:"Qual desenho mostra que a música volta e repete?",items:[
@@ -96,9 +107,9 @@
     ]},
     {title:"Notas pontuadas",icon:"🎶",sub:"O pontinho faz o som durar mais",intro:"Quando colocamos um ponto ao lado de uma nota, ela fica mais comprida: o ponto acrescenta metade do valor da nota. Uma semínima pontuada dura um tempo e meio. Vamos ouvir a diferença!",question:"Qual desenho mostra a nota com ponto ou sua duração?",items:[
       {n:"Semínima",e:"♩",tag:"UM TEMPO",v:"A semínima sem ponto vale um tempo neste exemplo.",s:tone(440,.42,.22,"triangle")},
-      {n:"Semínima pontuada",e:"♩·",tag:"UM TEMPO E MEIO",v:"O ponto acrescenta metade do valor. A semínima pontuada dura um tempo e meio.",s:tone(440,.66,.22,"triangle")},
-      {n:"Mínima pontuada",e:"𝅗𝅥·",tag:"MAIS METADE",v:"O ponto também aumenta a duração da mínima, acrescentando metade do seu valor.",s:tone(392,1.05,.2,"triangle")},
-      {n:"Ligadura",e:"〰️",tag:"UNE NOTAS IGUAIS",v:"A ligadura também pode prolongar o som, unindo notas iguais.",s:seq([440,440],.02,.62,.22)}
+      {n:"Semínima pontuada",e:musicalMark("augmentation"),tag:"UM TEMPO E MEIO",v:"O ponto acrescenta metade do valor. A semínima pontuada dura um tempo e meio.",s:tone(440,.66,.22,"triangle")},
+      {n:"Mínima pontuada",e:musicalMark("augmentation"),tag:"MAIS METADE",v:"O ponto também aumenta a duração da mínima, acrescentando metade do seu valor.",s:tone(392,1.05,.2,"triangle")},
+      {n:"Ligadura",e:musicalMark("tie"),tag:"UNE NOTAS IGUAIS",v:"A ligadura também pode prolongar o som, unindo notas iguais.",s:seq([440,440],.02,.62,.22)}
     ]},
     {title:"Andamento",icon:"🏃",sub:"Lento, moderado, rápido e mudanças",intro:"Andamento é a velocidade da música. Ela pode caminhar devagar, andar num passo moderado ou correr bem rápido. Às vezes, a música acelera ou vai ficando mais lenta. Vamos acompanhar o pulso!",question:"Ouça a velocidade. Qual desenho combina com este andamento?",items:[
       {n:"Lento",e:"🐢",tag:"PASSO DEVAGAR",v:"Lento: as batidas vêm devagar.",s:[0,.8,1.6].map(function(t){return{f:220,at:t,d:.12,g:.24,w:"triangle",dec:1}})},
