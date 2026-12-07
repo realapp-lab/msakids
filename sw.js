@@ -1,4 +1,4 @@
-const CACHE_NAME = "msa-aventuras-musicais-v1";
+const CACHE_NAME = "msa-aventuras-musicais-v5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -8,8 +8,8 @@ const PRECACHE_URLS = [
   "./assets/nunito.woff2",
   "./assets/jardim-musical-bg.png",
   "./assets/mascots/nino.webp",
-  "./assets/mascots/dog.jpg",
-  "./assets/mascots/bird.jpg",
+  "./assets/mascots/july.webp",
+  "./assets/mascots/pipo.webp",
   ...Array.from({ length: 16 }, (_, i) => `./assets/summaries/fase-${String(i + 1).padStart(2, "0")}.jpg`)
 ];
 
