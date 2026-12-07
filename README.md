@@ -23,5 +23,5 @@ Em iPhone/iPad, abra o site no Safari, toque em **Compartilhar → Adicionar à 
 ## Notas
 
 - Cada criança tem perfil, mascote e progresso próprios no armazenamento local do navegador/aparelho; os dados não são sincronizados entre dispositivos.
-- Os resumos em áudio usam a síntese de voz disponível no navegador e no sistema operacional.
+- Os resumos em áudio usam a melhor voz em português do Brasil disponível no navegador/aparelho, com ritmo e entonação ajustados para uma leitura mais natural. A voz e a naturalidade variam conforme as vozes instaladas no dispositivo.
 - O jogo é estático: não requer banco de dados, conta, chave ou dependências adicionais.

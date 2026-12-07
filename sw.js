@@ -1,4 +1,4 @@
-const CACHE_NAME = "msa-aventuras-musicais-v5";
+const CACHE_NAME = "msa-aventuras-musicais-v6";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
