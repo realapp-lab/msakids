@@ -1,4 +1,4 @@
-const CACHE_NAME = "msa-aventuras-musicais-v6";
+const CACHE_NAME = "msa-aventuras-musicais-v7";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -6,7 +6,7 @@ const PRECACHE_URLS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./assets/nunito.woff2",
-  "./assets/jardim-musical-bg.png",
+  "./assets/trio-musical.webp",
   "./assets/mascots/nino.webp",
   "./assets/mascots/july.webp",
   "./assets/mascots/pipo.webp",
