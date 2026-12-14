@@ -112,6 +112,11 @@
 .world-panel .music-note{color:#fff1a1;text-shadow:0 4px 0 #d29d38,0 8px 14px #4b688b55}.world-panel .n1{left:17%;top:30%}.world-panel .n2{right:15%;top:43%}.world-panel .n3{right:28%;top:18%}.world-panel .mascot-stage{filter:drop-shadow(0 16px 11px #1d45604a)}
 @media(max-width:560px){.world-panel{min-height:300px}.world-panel .island{width:340px;height:177px;top:66%}.world-panel .rock{width:70px;height:61px}}
 @media(prefers-reduced-motion:reduce){.world-panel .music-note,.world-panel .mascot-stage{animation:none}}
+
+/* Fundo animado enviado: substitui o gramado verde da fase sem cobrir mascote e prancha. */
+.world-panel{background:#8edff0!important}
+.world-panel::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("./assets/fundo-notas-animado.gif") center center / cover no-repeat!important;opacity:1!important}
+.world-panel::after{display:none!important}
 </style>
 </head>
 <body>

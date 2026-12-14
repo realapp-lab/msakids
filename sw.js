@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   "./icons/icon-512.png",
   "./assets/nunito.woff2",
   "./assets/trio-musical.webp",
+  "./assets/fundo-notas-animado.gif",
   "./assets/mascots/nino.webp",
   "./assets/mascots/july.webp",
   "./assets/mascots/pipo.webp",
