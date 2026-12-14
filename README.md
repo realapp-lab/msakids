@@ -1,6 +1,6 @@
 # MSA Aventuras Musicais — PWA
 
-Versão instalável do jogo infantil, pronta para hospedagem como site estático e publicação no GitHub Pages. Inclui 16 fases/ilhas, os três mascotes, banner, páginas ilustradas dos resumos, fala pelo navegador, perfis e progresso individuais no mesmo aparelho, ícones e suporte offline após o primeiro carregamento completo.
+Versão instalável do jogo infantil, pronta para hospedagem como site estático e publicação no GitHub Pages. Inclui 16 fases/ilhas, os três mascotes, banner, páginas ilustradas dos resumos, fala pelo navegador, perfis e progresso individuais no mesmo aparelho, ícones e suporte offline após o primeiro carregamento completo. Nas fases, cada mascote fica sobre a plataforma lilás de clave de sol da nova ilha musical.
 
 ## Testar no computador
 

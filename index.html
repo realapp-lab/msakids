@@ -112,6 +112,26 @@
 @media(max-width:560px){.hero-art{width:min(100%,390px)}.hero-art .mascot-stage{top:73%;width:48%;height:32%}}
 /* A medalha com estrela não aparece na tela inicial; o banner e as 16 ilhas permanecem. */
 #heroArt > .badge-float{display:none!important}
+/* Símbolo decorativo removido e mascotes alinhados à superfície da plataforma. */
+.brand-mark,.world-panel>.badge-float{display:none!important}
+@keyframes platformIdle{0%,100%{translate:0 0}50%{translate:0 -2px}}
+.hero-art .mascot-stage{top:auto;bottom:19%;width:42%;height:28%;transform:translate(-50%,0) translateZ(10px);animation:platformIdle 4s ease-in-out infinite}
+.world-panel .mascot-stage{top:auto;bottom:36%;transform:translate(-50%,0) translateZ(110px);animation:platformIdle 4s ease-in-out infinite}
+.quiz-active .world-panel .mascot-stage{top:auto;bottom:36%}
+@media(prefers-reduced-motion:reduce){.hero-art .mascot-stage,.world-panel .mascot-stage{animation:none;translate:0 0}}
+
+/* Ilha musical ilustrada nas fases; o mascote fica apoiado na plataforma de clave. */
+.world-panel{aspect-ratio:3/2;min-height:0;align-self:start;background:linear-gradient(160deg,#9ee7f2,#c5f1ee 57%,#fff0c6)}
+.world-panel>.phase-island-art{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center;display:block;pointer-events:none}
+.world-panel .hero-stage{position:absolute;inset:0;z-index:2;transform:none!important;transform-style:flat;pointer-events:none}
+.world-panel .hero-stage>.island,.world-panel .hero-stage>.music-note{display:none!important}
+.world-panel .mascot-stage{left:50%;top:auto;bottom:34%;width:28%;height:39%;transform:translate(-50%,0);z-index:3;filter:drop-shadow(0 7px 7px #172d4a38);animation:platformIdle 4s ease-in-out infinite}
+.quiz-active .world-panel{aspect-ratio:3/2;min-height:0;max-height:none}
+.quiz-active .world-panel .hero-stage{transform:none!important}
+.quiz-active .world-panel .mascot-stage{top:auto;bottom:34%;width:28%;height:39%}
+@media(max-width:900px){.world-panel{width:100%;aspect-ratio:3/2;min-height:0;max-height:none}.quiz-active .world-panel{width:100%;aspect-ratio:3/2;min-height:0;max-height:none}.quiz-active .world-panel .hero-stage{transform:none!important}.quiz-active .world-panel .mascot-stage{top:auto;bottom:34%;width:28%;height:39%}}
+@media(max-width:560px){.world-panel{aspect-ratio:3/2;min-height:0}.quiz-active .world-panel{aspect-ratio:3/2;min-height:0;max-height:none}.world-panel .mascot-stage{bottom:49%;width:27%;height:44%}.quiz-active .world-panel .mascot-stage{bottom:34%;width:28%;height:39%}}
+@media(prefers-reduced-motion:reduce){.world-panel .mascot-stage{animation:none;translate:0 0}}
 </style>
 </head>
 <body>
@@ -119,7 +139,6 @@
 <div class="wrap">
 <header class="topbar">
   <div class="brand" aria-label="MSA Aventuras Musicais">
-    <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Estrela com nota musical"><path fill="#ffd45e" d="m32 3 7.6 16.8 18.4 2.1-13.6 12.4 3.8 18.1L32 43.1 15.8 52.4l3.8-18.1L6 21.9l18.4-2.1z"/><path fill="#244878" d="M37 13v25.5a7.2 7.2 0 1 1-3.9-6.4V20l14-3.3v17a7.2 7.2 0 1 1-3.9-6.4v-9.7z"/></svg>
     <span>MSA <span style="color:#e77861">Aventuras</span></span>
   </div>
   <div class="top-actions"><button id="installButton" class="pill-button install-button" type="button" aria-label="Instalar aplicativo">⬇️ Instalar app</button><button id="audioToggle" class="pill-button" type="button" aria-pressed="true"><span class="sound-state" aria-hidden="true">🔊</span><span id="audioLabel">Voz ligada</span></button></div>
@@ -163,8 +182,7 @@
     <div class="game-layout">
       <div class="world-panel" id="worldPanel" aria-label="Ilha 3D da fase atual">
         <div class="stage-sun" aria-hidden="true"></div><span id="stageLabel" class="stage-label">Ilha 1 · Música e som</span>
-        <div class="hero-stage" id="gameStage" aria-hidden="true"><div class="island"><div class="rock"></div></div><span class="music-note n1">♪</span><span class="music-note n2">♫</span><span class="music-note n3">✦</span><div class="mascot-stage" id="gameMascot"></div></div>
-        <span class="badge-float" aria-hidden="true">🎼</span>
+        <img class="phase-island-art" src="assets/phase-island.webp" alt="Ilha musical flutuante com uma plataforma lilás de clave de sol"><div class="hero-stage" id="gameStage" aria-hidden="true"><div class="island"><div class="rock"></div></div><span class="music-note n1">♪</span><span class="music-note n2">♫</span><span class="music-note n3">✦</span><div class="mascot-stage" id="gameMascot"></div></div>
       </div>
       <div class="lesson-panel" id="lessonPanel">
         <span class="lesson-kicker" id="lessonKicker">PRONTO PARA EXPLORAR?</span><h2 id="lessonTitle">Uma ilha de cada vez!</h2><p class="lesson-copy" id="lessonCopy">Seu professor vai explicar os conceitos e depois você responderá quatro perguntas para ganhar a estrela da ilha.</p><div class="concept-list" id="conceptList"></div>
